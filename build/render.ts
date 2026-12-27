@@ -1,5 +1,6 @@
 import type { Role } from "../src/content/experience";
 import type { Project, ProjectImage } from "../src/content/project";
+import type { Skill } from "../src/content/skills";
 import type { settings as siteSettings } from "../src/content/settings";
 import { icons } from "./icons.ts";
 
@@ -129,6 +130,17 @@ export function renderContactButtons({ email, linkedin, github }: Settings): str
   </a>`,
   );
   return wrapEach("li", buttons);
+}
+
+/**
+ * One tile in the skills honeycomb.
+ * @param skill - The skill to show
+ * @returns The tile as a list item
+ */
+export function renderSkill({ name, logo, isDark }: Skill): string {
+  // The name is right below the logo, so the logo itself needs no description
+  const className = isDark ? ' class="is-dark"' : "";
+  return `<li><img${className} src="/images/logos/${logo}.svg" alt="" width="48" height="48" loading="lazy" />${name}</li>`;
 }
 
 /** One picture with its caption. */

@@ -3,7 +3,8 @@ import { join, resolve } from "node:path";
 import { runnerImport, type Plugin } from "vite";
 import type { Role } from "../src/content/experience";
 import type { Project } from "../src/content/project";
-import { renderContactButtons, renderContactLinks, renderProjectRow, renderProjectPage, renderRole, type Settings } from "./render.ts";
+import type { Skill } from "../src/content/skills";
+import { renderContactButtons, renderContactLinks, renderProjectRow, renderProjectPage, renderRole, renderSkill, type Settings } from "./render.ts";
 
 const SOURCE = resolve(import.meta.dirname, "../src");
 const PROJECT_CONTENT = join(SOURCE, "content/projects");
@@ -61,6 +62,19 @@ async function loadExperience(): Promise<Role[]> {
 }
 
 /**
+ * Loads the skills, and stops the build when a logo is missing.
+ * @returns The skills, in display order
+ */
+async function loadSkills(): Promise<Skill[]> {
+  const { skills } = await importContent<{ skills: Skill[] }>(join(SOURCE, "content/skills.ts"));
+  for (const { name, logo } of skills) {
+    if (!existsSync(join(SOURCE, "images/logos", `${logo}.svg`)))
+      throw new Error(`"${name}" in src/content/skills.ts needs src/images/logos/${logo}.svg. Get it from https://devicon.dev.`);
+  }
+  return skills;
+}
+
+/**
  * Loads every project file, checked and in display order.
  * @returns The projects
  */
@@ -98,6 +112,7 @@ function writeProjectPages(projects: Project[]): void {
  * @param settings - Contact details and links
  * @param projects - The projects, in display order
  * @param experience - The roles, newest first
+ * @param skills - The skills, in display order
  * @param isPreview - True on the local dev server
  * @returns The finished page
  */
@@ -106,11 +121,13 @@ function fillPlaceholders(
   settings: Settings,
   projects: Project[],
   experience: Role[],
+  skills: Skill[],
   isPreview: boolean,
 ): string {
   const values: Record<string, string> = {
     projects: projects.map(renderProjectRow).join("\n"),
     experience: experience.map((role) => renderRole(role, isPreview)).join("\n"),
+    skills: skills.map(renderSkill).join("\n"),
     contactLinks: renderContactLinks(settings),
     contactButtons: renderContactButtons(settings),
     name: settings.name,
@@ -152,11 +169,13 @@ export async function sitePages(): Promise<Plugin> {
   let settings: Settings;
   let projects: Project[];
   let experience: Role[];
+  let skills: Skill[];
 
   /** Reads the content again and rewrites the project pages. */
   async function refresh(): Promise<void> {
     settings = (await importContent<{ settings: Settings }>(join(SOURCE, "content/settings.ts"))).settings;
     experience = await loadExperience();
+    skills = await loadSkills();
     projects = await loadProjects();
     writeProjectPages(projects);
   }
@@ -178,7 +197,7 @@ export async function sitePages(): Promise<Plugin> {
     }),
     transformIndexHtml: {
       order: "pre",
-      handler: (html, { server }) => fillPlaceholders(html, settings, projects, experience, Boolean(server)),
+      handler: (html, { server }) => fillPlaceholders(html, settings, projects, experience, skills, Boolean(server)),
     },
     generateBundle() {
       this.emitFile({ type: "asset", fileName: "sitemap.xml", source: renderSitemap(settings.siteUrl, projects) });
