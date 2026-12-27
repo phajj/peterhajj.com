@@ -26,7 +26,7 @@ Only facts that appear on the public site belong here.
 
 ## Stack
 
-- Astro with TypeScript, built to static files in `dist/`.
+- Plain HTML, CSS and TypeScript in `src/`, with no framework. Vite builds it to static files in `dist/`.
 - Three.js, only inside project viewers.
 - Hosted on Cloudflare Workers static assets, on the free plan.
 
@@ -44,7 +44,7 @@ Only facts that appear on the public site belong here.
 - Read a project's code and README before describing it.
 - For team projects, give the team size and Peter's parts. Do not name teammates in the site's text.
 - Do not name or link private repos.
-- Each project is one Markdown file. Adding a project must not need a layout change.
+- Each project is one content file. A TypeScript build script fills one HTML template from it, so adding a project must not need a layout change.
 - The resume is a link to a live Google Doc. Do not commit a resume file.
 - Do not use em dashes or emojis.
 
