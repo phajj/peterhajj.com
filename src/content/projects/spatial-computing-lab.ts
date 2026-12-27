@@ -38,6 +38,12 @@ const project: Project = {
   ],
   stack: ["Next.js", "TypeScript", "A-Frame (WebXR)", "SQLite", "Prisma", "Better Auth", "Tailwind CSS", "systemd"],
   repo: "https://github.com/phajj/spatial-computing-lab-website",
+  viewer: {
+    name: "photo-sphere",
+    title: "Look around inside a 360° picture",
+    intro: "Drag the picture, or select it and use the arrow keys. This is a small version of the lab site's viewer, showing a test grid instead of a photo.",
+    text: "<p>A 360° photo is stored as one flat picture, twice as wide as it is tall. The viewer wraps it around the inside of a ball and puts you in the middle. That is why the grid lines bend together above and below you, and why the outline on the flat picture stretches when you look up or down.</p>",
+  },
 };
 
 export default project;

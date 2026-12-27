@@ -1,4 +1,12 @@
+import { FAILURE_RATES, SPIN_SPEEDS } from "../../viewers/spinning-drive/failure-rates";
 import type { Project } from "../project";
+
+// The same numbers as the viewer, for people who can't use it
+const rateRows = FAILURE_RATES.map(({ age, rates }) => {
+  const cells = SPIN_SPEEDS.map((speed) => `<td>${rates[speed].rate.toFixed(2)}%</td>`).join("");
+  return `<tr><th scope="row">${age}</th>${cells}</tr>`;
+}).join("\n");
+const rateHeadings = SPIN_SPEEDS.map((speed) => `<th scope="col">${speed} RPM</th>`).join("");
 
 const project: Project = {
   slug: "hard-drive-reliability",
@@ -42,6 +50,22 @@ const project: Project = {
   ],
   stack: ["Python", "DuckDB (SQL)", "pandas", "SciPy", "Express", "JavaScript", "LaTeX"],
   repo: "https://github.com/phajj/Hard-Drive-Reliability-Analysis",
+  viewer: {
+    name: "spinning-drive",
+    title: "How often do drives fail at each age?",
+    intro: "Move the slider to change the drive's age and compare the three spin speeds.",
+    text: `<p>These are the rates from our main sample: 5,000 drives for each spin speed, all first seen by 2016. They show a pattern, not a cause.</p>
+<details>
+<summary>See every rate as a table</summary>
+<table>
+<caption>Share of drives that fail in a year, by age and spin speed</caption>
+<thead><tr><th scope="col">Age</th>${rateHeadings}</tr></thead>
+<tbody>
+${rateRows}
+</tbody>
+</table>
+</details>`,
+  },
   links: [
     {
       label: "Read the paper (PDF)",

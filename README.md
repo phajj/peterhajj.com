@@ -13,7 +13,8 @@ npm run dev
 
 Then open the address it prints, usually http://localhost:5173.
 
-- `npm run build` checks the types and writes the finished site to `dist/`.
+- `npm run build` checks the types, runs the tests and writes the finished site to `dist/`.
+- `npm test` runs only the tests.
 - `npm run preview` serves that build locally.
 - `npx wrangler dev` serves it the way Cloudflare does, including the 404 page.
 
@@ -23,6 +24,7 @@ The site is plain HTML, CSS and TypeScript in `src/`. [Vite](https://vite.dev) r
 
 - **Pages:** `src/index.html` is the home page. `src/templates/` holds the project page and the shared header and footer.
 - **Projects:** each one is a file in `src/content/projects/`. The script in `build/` turns it into a page and a home page card.
+- **Viewers:** the interactive pieces are in `src/viewers/`. Each one loads only on its own page, and the page keeps its drawing and text if a viewer can't run.
 - **Contact links:** all in `src/content/settings.ts`. Email and resume stay hidden until they are filled in.
 - **Hosting:** Cloudflare Workers serves `dist/`, set up in `wrangler.jsonc`.
 
@@ -30,7 +32,8 @@ The site is plain HTML, CSS and TypeScript in `src/`. [Vite](https://vite.dev) r
 
 1. Copy a file in `src/content/projects/` and change its text. Give it its own `slug`.
 2. Put its drawing in `src/images/`.
-3. Run `npm run build`. It tells you if a required field or picture is missing.
+3. If it needs a viewer, add its `name`, `title`, `intro` and `text`. Without one, the page shows the drawing.
+4. Run `npm run build`. It tells you if a required field or picture is missing.
 
 ## Credits
 

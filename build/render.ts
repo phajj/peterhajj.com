@@ -68,6 +68,26 @@ function renderSection(title: string, content: string): string {
 }
 
 /**
+ * The top of a project page: its viewer, or just its drawing.
+ * The drawing stays in place until the viewer has loaded, and for good if it can't.
+ * @param project - The project to show
+ * @returns The section's HTML
+ */
+function renderViewer(project: Project): string {
+  const art = `<img class="project-art" src="/images/${project.art}" alt="" width="640" height="400" />`;
+  if (!project.viewer) return art;
+  const { name, title, intro, text } = project.viewer;
+  return `<section class="viewer" data-viewer="${name}" aria-labelledby="viewer-title">
+  <h2 id="viewer-title">${title}</h2>
+  <p>${intro}</p>
+  <div class="viewer-stage">${art}</div>
+  <div class="viewer-panel" hidden></div>
+  <div class="viewer-text">${text}</div>
+</section>
+<script type="module" src="/viewers/start.ts"></script>`;
+}
+
+/**
  * Fills the project template with one project.
  * @param template - Contents of src/templates/project.html
  * @param project - The project to show
@@ -84,7 +104,7 @@ export function renderProjectPage(template: string, project: Project, next: Proj
     summary: project.summary,
     description: escapeAttribute(project.summary),
     team: project.team,
-    art: project.art,
+    viewer: renderViewer(project),
     links: renderLinks([{ label: "Code on GitHub", url: project.repo }, ...(project.links ?? [])]),
     stack: wrapEach("li", project.stack),
     problem: renderSection("The problem", wrapEach("p", project.problem)),
