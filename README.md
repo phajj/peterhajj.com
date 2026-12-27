@@ -24,6 +24,9 @@ The site is plain HTML, CSS and TypeScript in `src/`. [Vite](https://vite.dev) r
 
 - **Pages:** `src/index.html` is the home page. `src/templates/` holds the project page and the shared header and footer.
 - **Projects:** each one is a file in `src/content/projects/`. The script in `build/` turns it into a page and a home page card.
+- **Placeholder text:** `isPlaceholder: true` in a project or role shows a "Placeholder text" tag on the site. Delete the line once the text is final.
+- **Experience:** the roles on the home page timeline are in `src/content/experience.ts`. `src/timeline/` animates them, and they still show without it. A role's photo goes in `src/images/experience/`.
+- **Opening:** the moving network on the home page is in `src/hero/`. It reacts to the mouse. The greeting is plain HTML and works without it.
 - **Viewers:** the interactive pieces are in `src/viewers/`. Each one loads only on its own page, and the page keeps its drawing and text if a viewer can't run.
 - **Contact links:** all in `src/content/settings.ts`. Email and resume stay hidden until they are filled in.
 - **Hosting:** Cloudflare Workers serves `dist/`, set up in `wrangler.jsonc`.

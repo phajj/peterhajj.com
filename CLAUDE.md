@@ -27,7 +27,7 @@ Only facts that appear on the public site belong here.
 ## Stack
 
 - Plain HTML, CSS and TypeScript in `src/`, with no framework. Vite builds it to static files in `dist/`.
-- Three.js, only inside project viewers.
+- Three.js, only in the home page opening (`src/hero/`) and the project viewers.
 - Hosted on Cloudflare Workers static assets, on the free plan.
 
 ## Rules
@@ -50,7 +50,9 @@ Only facts that appear on the public site belong here.
 
 ## Design
 
-- The main site is clean and simple. The creative part is the interactive viewer on each project page.
+- The home page opens with a full-screen interactive network, then About, Projects, Experience and Contact. Its layout is inspired by benscott.dev, with our own code and artwork.
+- The site is dark only. Blue is the main color and orange the accent.
+- Each project page has its own interactive viewer.
 - Pages must load and read fine without JavaScript, WebGL or the viewer.
 - Every viewer has a still image and a text version, and loads only on its own page.
 - Support phones, keyboards, screen readers and reduced motion.
