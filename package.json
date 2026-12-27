@@ -1,0 +1,17 @@
+{
+  "name": "peterhajj.com",
+  "version": "0.0.1",
+  "private": true,
+  "description": "Peter Hajj's portfolio website",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "check": "tsc",
+    "build": "tsc && vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
+  }
+}
