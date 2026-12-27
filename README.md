@@ -4,7 +4,7 @@ My personal portfolio website that showcases who I am, what I've built and how t
 
 ## Run it
 
-You need Node.js 22.12 or newer.
+You need Node.js 22.19 or newer.
 
 ```bash
 npm install
@@ -15,7 +15,23 @@ Then open the address it prints, usually http://localhost:5173.
 
 - `npm run build` checks the types and writes the finished site to `dist/`.
 - `npm run preview` serves that build locally.
+- `npx wrangler dev` serves it the way Cloudflare does, including the 404 page.
 
 ## How it works
 
 The site is plain HTML, CSS and TypeScript in `src/`. [Vite](https://vite.dev) runs the local server and builds everything into static files. There is no backend, so any static host can serve the site.
+
+- **Pages:** `src/index.html` is the home page. `src/templates/` holds the project page and the shared header and footer.
+- **Projects:** each one is a file in `src/content/projects/`. The script in `build/` turns it into a page and a home page card.
+- **Contact links:** all in `src/content/settings.ts`. Email and resume stay hidden until they are filled in.
+- **Hosting:** Cloudflare Workers serves `dist/`, set up in `wrangler.jsonc`.
+
+## Add a project
+
+1. Copy a file in `src/content/projects/` and change its text. Give it its own `slug`.
+2. Put its drawing in `src/images/`.
+3. Run `npm run build`. It tells you if a required field or picture is missing.
+
+## Credits
+
+The font is [Atkinson Hyperlegible Next](https://github.com/googlefonts/atkinson-hyperlegible-next), under the SIL Open Font License in `src/fonts/OFL.txt`.
