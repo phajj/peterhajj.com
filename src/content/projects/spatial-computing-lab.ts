@@ -3,6 +3,7 @@ import type { Project } from "../project";
 const project: Project = {
   slug: "spatial-computing-lab",
   order: 1,
+  isPlaceholder: true, // Delete this line once the text is final
   title: "Spatial Computing Lab Website",
   summary:
     "A site where Merrimack's Spatial Computing Lab shares 360° photos and videos, with an admin portal so staff can publish without touching code.",

@@ -11,6 +11,7 @@ const rateHeadings = SPIN_SPEEDS.map((speed) => `<th scope="col">${speed} RPM</t
 const project: Project = {
   slug: "hard-drive-reliability",
   order: 2,
+  isPlaceholder: true, // Delete this line once the text is final
   title: "Hard Drive Reliability Analysis",
   summary:
     "Do faster hard drives fail sooner? We used daily reports on more than 500,000 drives to find out, and our guess was wrong.",

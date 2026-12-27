@@ -33,6 +33,7 @@ export interface ProjectViewer {
 export interface Project {
   slug: string; // The page's address: /projects/<slug>/
   order: number; // Lower numbers come first on the home page
+  isPlaceholder?: boolean; // Marks all of the project's text as placeholder on the site
   title: string;
   summary: string; // One or two plain sentences for the home page and search results
   team: string;

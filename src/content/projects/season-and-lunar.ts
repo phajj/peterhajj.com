@@ -3,6 +3,7 @@ import type { Project } from "../project";
 const project: Project = {
   slug: "season-and-lunar",
   order: 4,
+  isPlaceholder: true, // Delete this line once the text is final
   title: "Season and Lunar Simulation",
   summary:
     "A 3D campsite where the sun, moon, weather and seasons follow a real calendar. Rest by the fire to skip to any date.",

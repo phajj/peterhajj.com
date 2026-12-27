@@ -3,6 +3,7 @@ import type { Project } from "../project";
 const project: Project = {
   slug: "vampire-music-player",
   order: 3,
+  isPlaceholder: true, // Delete this line once the text is final
   title: "VAMPIRE Music Player",
   summary:
     "A voice-controlled music player in Java. Say your own wake word, ask for a song, and the server sends it to you.",
