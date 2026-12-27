@@ -1,8 +1,9 @@
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { runnerImport, type Plugin } from "vite";
+import type { Role } from "../src/content/experience";
 import type { Project } from "../src/content/project";
-import { renderContactLinks, renderProjectCard, renderProjectPage, type Settings } from "./render.ts";
+import { renderContactButtons, renderContactLinks, renderProjectRow, renderProjectPage, renderRole, type Settings } from "./render.ts";
 
 const SOURCE = resolve(import.meta.dirname, "../src");
 const PROJECT_CONTENT = join(SOURCE, "content/projects");
@@ -45,6 +46,21 @@ function checkProject(project: Project, file: string): void {
 }
 
 /**
+ * Loads the roles, newest first, and stops the build when a photo is missing or has no description.
+ * @returns The roles
+ */
+async function loadExperience(): Promise<Role[]> {
+  const { experience } = await importContent<{ experience: Role[] }>(join(SOURCE, "content/experience.ts"));
+  for (const { title, photo } of experience) {
+    if (!photo?.file) continue;
+    if (!existsSync(join(SOURCE, "images", photo.file)))
+      throw new Error(`"${title}" in src/content/experience.ts uses "${photo.file}", which is not in src/images.`);
+    if (!photo.alt) throw new Error(`The photo for "${title}" in src/content/experience.ts needs an "alt" description.`);
+  }
+  return experience.sort((a, b) => b.start.localeCompare(a.start));
+}
+
+/**
  * Loads every project file, checked and in display order.
  * @returns The projects
  */
@@ -81,12 +97,22 @@ function writeProjectPages(projects: Project[]): void {
  * @param html - The page
  * @param settings - Contact details and links
  * @param projects - The projects, in display order
+ * @param experience - The roles, newest first
+ * @param isPreview - True on the local dev server
  * @returns The finished page
  */
-function fillPlaceholders(html: string, settings: Settings, projects: Project[]): string {
+function fillPlaceholders(
+  html: string,
+  settings: Settings,
+  projects: Project[],
+  experience: Role[],
+  isPreview: boolean,
+): string {
   const values: Record<string, string> = {
-    projects: projects.map(renderProjectCard).join("\n"),
+    projects: projects.map(renderProjectRow).join("\n"),
+    experience: experience.map((role) => renderRole(role, isPreview)).join("\n"),
     contactLinks: renderContactLinks(settings),
+    contactButtons: renderContactButtons(settings),
     name: settings.name,
     siteUrl: settings.siteUrl,
   };
@@ -125,10 +151,12 @@ ${entries}
 export async function sitePages(): Promise<Plugin> {
   let settings: Settings;
   let projects: Project[];
+  let experience: Role[];
 
   /** Reads the content again and rewrites the project pages. */
   async function refresh(): Promise<void> {
     settings = (await importContent<{ settings: Settings }>(join(SOURCE, "content/settings.ts"))).settings;
+    experience = await loadExperience();
     projects = await loadProjects();
     writeProjectPages(projects);
   }
@@ -150,7 +178,7 @@ export async function sitePages(): Promise<Plugin> {
     }),
     transformIndexHtml: {
       order: "pre",
-      handler: (html) => fillPlaceholders(html, settings, projects),
+      handler: (html, { server }) => fillPlaceholders(html, settings, projects, experience, Boolean(server)),
     },
     generateBundle() {
       this.emitFile({ type: "asset", fileName: "sitemap.xml", source: renderSitemap(settings.siteUrl, projects) });

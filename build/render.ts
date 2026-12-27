@@ -1,5 +1,7 @@
+import type { Role } from "../src/content/experience";
 import type { Project, ProjectImage } from "../src/content/project";
 import type { settings as siteSettings } from "../src/content/settings";
+import { icons } from "./icons.ts";
 
 export type Settings = typeof siteSettings;
 
@@ -15,23 +17,84 @@ export function escapeAttribute(text: string): string {
 /** Wraps each piece of text in a tag. */
 const wrapEach = (tag: string, items: string[]) => items.map((item) => `<${tag}>${item}</${tag}>`).join("\n");
 
+/** A visible note on text that isn't final, or nothing when it is. */
+const renderPlaceholderNote = (isPlaceholder = false, note = "Placeholder text") =>
+  isPlaceholder ? `<p class="placeholder-note">${note}</p>` : "";
+
 /** Turns a list of links into list items. */
 const renderLinks = (links: { label: string; url: string }[]) =>
   links.map(({ label, url }) => `<li><a href="${escapeAttribute(url)}">${label}</a></li>`).join("\n");
 
 /**
- * One project on the home page.
+ * One project on the home page: a large drawing beside its summary.
  * @param project - The project to show
- * @returns The card's HTML
+ * @returns The row's HTML
  */
-export function renderProjectCard(project: Project): string {
-  return `<li class="card">
-  <img class="card-art" src="/images/${project.art}" alt="" width="640" height="400" />
-  <div class="card-text">
-    <h3><a href="/projects/${project.slug}/">${project.title}</a></h3>
-    <p>${project.summary}</p>
-    <p class="meta">${project.team} · ${project.stack.slice(0, 4).join(", ")}</p>
+export function renderProjectRow(project: Project): string {
+  return `<article class="project-row">
+  <div class="project-row-art">
+    <img src="/images/${project.art}" alt="" width="640" height="400" loading="lazy" />
   </div>
+  <div class="project-row-text">
+    <p class="meta">${project.team}</p>
+    <h3>${project.title}</h3>
+    ${renderPlaceholderNote(project.isPlaceholder)}
+    <p>${project.summary}</p>
+    <p class="meta">${project.stack.slice(0, 4).join(", ")}</p>
+    <ul class="link-list">
+      <li><a class="button" href="/projects/${project.slug}/" aria-label="Explore ${escapeAttribute(project.title)}">Explore the project</a></li>
+      <li><a href="${escapeAttribute(project.repo)}" aria-label="${escapeAttribute(project.title)}, code on GitHub">Code on GitHub</a></li>
+    </ul>
+  </div>
+</article>`;
+}
+
+/** Writes "2026-06" as "Jun 2026", marked up as a date. */
+function renderMonth(month: string): string {
+  const name = new Date(`${month}-01T00:00Z`).toLocaleString("en-US", { month: "short", year: "numeric", timeZone: "UTC" });
+  return `<time datetime="${month}">${name}</time>`;
+}
+
+/**
+ * The photo across from a role.
+ * @param role - The role it belongs to
+ * @param isPreview - True on the local dev server, which marks where missing photos go
+ * @returns The photo's HTML, or nothing
+ */
+function renderRolePhoto({ title, photo }: Role, isPreview: boolean): string {
+  if (!photo) return "";
+  if (photo.file) {
+    // The shape lets the page keep room for the photo before it loads
+    const { width, height } = photo;
+    const size = width && height ? `width="${width}" height="${height}" style="--photo-width: ${width}px; --photo-shape: ${width / height}"` : "";
+    const source = photo.source
+      ? `<figcaption><a href="${escapeAttribute(photo.source.url)}">${photo.source.label}</a></figcaption>`
+      : "";
+    return `<figure class="role-photo">
+    <img src="/images/${photo.file}" alt="${escapeAttribute(photo.alt)}" ${size} loading="lazy" />
+    ${source}
+  </figure>`;
+  }
+  return isPreview ? `<p class="role-photo is-missing">Photo for ${title}</p>` : "";
+}
+
+/**
+ * One entry on the home page's timeline.
+ * @param role - The role to show
+ * @param isPreview - True on the local dev server
+ * @returns The entry's HTML
+ */
+export function renderRole(role: Role, isPreview: boolean): string {
+  const end = role.end ? renderMonth(role.end) : "now";
+  return `<li${role.end ? "" : ' class="is-current"'}>
+  <div class="role">
+    <h3>${role.title}</h3>
+    <p class="meta">${role.place}</p>
+    ${renderPlaceholderNote(role.isPlaceholder)}
+    ${role.text}
+  </div>
+  <p class="role-dates">${renderMonth(role.start)} to ${end}</p>
+  ${renderRolePhoto(role, isPreview)}
 </li>`;
 }
 
@@ -50,6 +113,22 @@ export function renderContactLinks(settings: Settings): string {
     links.push({ label: "Resume (PDF)", url: `${doc}/export?format=pdf` }); // Always the latest version
   }
   return renderLinks(links);
+}
+
+/**
+ * The logo buttons in the home page's opening. Email is left out until it is filled in.
+ * @param settings - Contact details and links
+ * @returns The buttons as list items
+ */
+export function renderContactButtons({ email, linkedin, github }: Settings): string {
+  const urls = { Email: email && `mailto:${email}`, LinkedIn: linkedin, GitHub: github };
+  const names = Object.keys(urls) as (keyof typeof urls)[];
+  const buttons = names.filter((name) => urls[name]).map(
+    (name) => `<a class="button icon-button" href="${escapeAttribute(urls[name])}" aria-label="${name}" title="${name}">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="${icons[name]}" /></svg>
+  </a>`,
+  );
+  return wrapEach("li", buttons);
 }
 
 /** One picture with its caption. */
@@ -104,6 +183,7 @@ export function renderProjectPage(template: string, project: Project, next: Proj
     summary: project.summary,
     description: escapeAttribute(project.summary),
     team: project.team,
+    placeholderNote: renderPlaceholderNote(project.isPlaceholder, "All of the text on this page is placeholder text"),
     viewer: renderViewer(project),
     links: renderLinks([{ label: "Code on GitHub", url: project.repo }, ...(project.links ?? [])]),
     stack: wrapEach("li", project.stack),

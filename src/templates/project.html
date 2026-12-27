@@ -10,12 +10,14 @@
     <link rel="canonical" href="{{siteUrl}}/projects/{{project.slug}}/" />
   </head>
   <body>
+    <a class="skip-link" href="#main">Skip to content</a>
     {{> header }}
     <main id="main" tabindex="-1">
       <article class="project">
         <header class="project-header">
           <p class="meta">{{project.team}}</p>
           <h1>{{project.title}}</h1>
+          {{project.placeholderNote}}
           <p class="lead">{{project.summary}}</p>
           <ul class="link-list">
             {{project.links}}

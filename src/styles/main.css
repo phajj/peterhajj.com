@@ -5,33 +5,24 @@
   font-display: swap; /* Show text right away in a system font */
 }
 
-/* Colors come from the sky in the Season and Lunar Simulation */
+/* A night sky, with the colors of the Season and Lunar Simulation */
 :root {
-  color-scheme: light dark;
-  --page: #f4f6fa;
-  --panel: #ffffff;
-  --text: #1d2036;
-  --muted: #555b78;
-  --line: #ccd3e2;
-  --link: #34488a;
-  --accent: #b4500f;
-  --stage: #dfe5f0;
+  color-scheme: dark;
+  --page: #0e1020;
+  --panel: #191c36;
+  --text: #eceef8;
+  --muted: #b0b6d3;
+  --line: #343a60;
+  --link: #a3c9ee;
+  --blue: #5ea2ff;
+  --accent: #f6a560;
+  --stage: #1f2344;
+  --moon: #ccd5fa;
   --wide: 68rem;
   --reading: 40rem; /* Keeps lines short enough to read comfortably */
   --gap: clamp(1.25rem, 4vw, 2.5rem);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --page: #14162a;
-    --panel: #1e2140;
-    --text: #eceef8;
-    --muted: #b0b6d3;
-    --line: #3a3f66;
-    --link: #a3c9ee;
-    --accent: #f6a560;
-    --stage: #23274a;
-  }
+  --header: 3.75rem;
+  --side: max(var(--gap), (100% - var(--wide)) / 2 + var(--gap)); /* Space beside full-width sections */
 }
 
 *,
@@ -41,7 +32,7 @@
 }
 
 html {
-  scroll-padding-top: 1.5rem;
+  scroll-padding-top: calc(var(--header) + 1.5rem); /* Clears the menu */
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -124,11 +115,20 @@ code {
 
 /* Header and footer */
 
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  border-bottom: 1px solid var(--line);
+  background: var(--page);
+}
+
+
 .skip-link {
   position: absolute;
   left: var(--gap);
   top: -4rem;
-  z-index: 1;
+  z-index: 3;
   padding: 0.5rem 1rem;
   background: var(--panel);
 }
@@ -137,7 +137,7 @@ code {
   top: 0.5rem;
 }
 
-.site-header,
+.site-header-row,
 main,
 .site-footer {
   max-width: var(--wide);
@@ -145,19 +145,18 @@ main,
   padding-inline: var(--gap);
 }
 
-.site-header {
+.site-header-row {
   display: flex;
-  flex-wrap: wrap;
+  align-items: center;
   justify-content: space-between;
-  gap: 0.25rem 2rem;
-  padding-block: 1.25rem;
+  gap: 0 1.5rem;
+  min-height: var(--header);
 }
 
 .site-header ul,
 .link-list,
-.stack,
-.cards,
-.roles {
+.skills ul,
+.stack {
   padding: 0;
   list-style: none;
 }
@@ -191,6 +190,13 @@ main,
   text-decoration: underline;
 }
 
+.site-header nav a[aria-current] {
+  color: var(--blue);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.4em;
+}
+
 .site-footer {
   margin-top: clamp(4rem, 10vw, 7rem);
   padding-block: 2.5rem 4rem;
@@ -212,105 +218,599 @@ main,
   font-weight: 600;
 }
 
+/* Links that look like buttons */
+.button {
+  display: inline-block;
+  padding: 0.6rem 1.25rem;
+  border: 2px solid var(--blue);
+  border-radius: 6px;
+  color: var(--text);
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.2s, color 0.2s;
+}
+
+.button:hover {
+  background: var(--blue);
+  color: var(--page);
+}
+
+/* Opening */
+
+.hero {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  min-height: 100svh; /* Leaves room for a phone's address bar */
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 45%, #1a2350, var(--page) 70%);
+}
+
+.hero-stage {
+  position: absolute;
+  inset: 0;
+}
+
+.hero-stage canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  animation: fade-in 1.2s ease-out;
+}
+
+/* Dims the network behind the greeting, so it stays easy to read */
+.hero-stage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 46rem 17rem at 50% 50%, rgb(14 16 32 / 0.8), transparent);
+}
+
+.hero-text {
+  position: relative;
+  padding: 2rem var(--gap);
+  text-align: center;
+  pointer-events: none; /* Clicks reach the network */
+}
+
+.hero-text a {
+  pointer-events: auto;
+}
+
+.hero h1,
+.hero p {
+  font-size: clamp(1.9rem, 1rem + 4.2vw, 3.75rem);
+  font-weight: 300;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.hero strong {
+  color: var(--blue);
+  font-weight: 800;
+}
+
+.hero-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.9rem;
+  margin-top: 2.25rem;
+}
+
+.icon-buttons {
+  display: flex;
+  gap: 0.9rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hero .icon-button {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  padding: 0.6rem 0.85rem;
+}
+
+.icon-button svg {
+  width: 1.6rem;
+  height: 1.6rem;
+  fill: currentColor;
+}
+
+.hero .button {
+  background: var(--page);
+  font-size: 1.2rem;
+}
+
+.hero .button:hover {
+  background: var(--blue);
+}
+
+.hero-pause {
+  position: absolute;
+  right: 1rem;
+  bottom: 1rem;
+  background: none;
+  border-color: transparent;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
 /* Home page */
+
+/* Sections span the screen, and their content lines up in the middle */
+.home main {
+  max-width: none;
+  padding-inline: 0;
+}
+
+.band {
+  padding-inline: var(--side);
+}
+
+main > section:not(.intro) {
+  margin-top: clamp(4.5rem, 11vw, 8rem);
+}
+
+.home h2 {
+  margin-bottom: clamp(1.75rem, 4vw, 3rem);
+  font-size: clamp(2rem, 1.5rem + 2vw, 3rem);
+}
 
 .intro {
   padding-block: clamp(2rem, 7vw, 5rem) 0;
 }
 
-.intro h1 {
-  max-width: 20ch;
-}
-
 .lead {
   max-width: var(--reading);
-  margin-top: 1.25rem;
   font-size: 1.25rem;
   line-height: 1.5;
 }
 
-.intro .facts {
-  margin-block: 2rem 1.25rem;
-}
-
-.facts {
-  max-width: 52rem;
-}
-
-.facts > div {
-  display: grid;
-  grid-template-columns: 13rem 1fr;
-  gap: 0.15rem 1.5rem;
-  padding-block: 0.6rem;
-}
-
-.facts dt {
-  color: var(--muted);
-}
-
-main > section:not(.intro) {
-  margin-top: clamp(3.5rem, 9vw, 6rem);
-}
-
-main > section > h2 {
-  margin-bottom: 1.5rem;
+h1 + .lead {
+  margin-top: 1.25rem;
 }
 
 .meta {
   color: var(--muted);
 }
 
-.cards {
+/* Marks text that isn't final */
+.placeholder-note {
+  width: fit-content;
+  margin-block: 0.6rem;
+  padding: 0.1rem 0.6rem;
+  border: 1px dashed var(--accent);
+  border-radius: 6px;
+  color: var(--accent);
+  font-size: 1rem;
+}
+
+.about {
   display: grid;
-  gap: clamp(2rem, 5vw, 3rem) var(--gap);
+  gap: 2rem clamp(2rem, 6vw, 5rem);
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
-.card {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
+.about-text > * + * {
+  margin-top: 1.25rem;
 }
 
-.card-art {
+.facts > div + div {
+  margin-top: 1.25rem;
+}
+
+.facts dt {
+  color: var(--muted);
+}
+
+.skills-title {
+  margin-top: clamp(2.5rem, 6vw, 4rem);
+}
+
+.skills {
+  display: grid;
+  gap: 2rem;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  margin-top: 1.5rem;
+}
+
+.skills h4 {
+  margin: 0 0 0.75rem;
+  color: var(--muted);
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+.skills ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.skills li {
+  padding: 0.25rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--panel);
+}
+
+/* A large drawing that runs off one side of the screen, and off the other side in the next row */
+.project-row {
+  display: grid;
+  gap: clamp(1.5rem, 5vw, 4rem);
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  align-items: center;
+  padding-right: var(--side);
+}
+
+.project-row + .project-row {
+  margin-top: clamp(3.5rem, 8vw, 6.5rem);
+}
+
+.project-row:nth-of-type(even) {
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  padding-right: 0;
+  padding-left: var(--side);
+}
+
+.project-row:nth-of-type(even) .project-row-art {
+  order: 1;
+}
+
+.project-row-art {
+  padding: clamp(1.25rem, 5vw, 4rem);
+  padding-left: 0;
+  background: linear-gradient(100deg, #1c3f8f, #2b62c9);
+}
+
+.project-row:nth-of-type(even) .project-row-art {
+  padding-right: 0;
+  padding-left: clamp(1.25rem, 5vw, 4rem);
+  background: linear-gradient(260deg, #1c3f8f, #2b62c9);
+}
+
+.project-row-art img {
   width: 100%;
+  border-radius: 0 6px 6px 0;
+}
+
+.project-row:nth-of-type(even) .project-row-art img {
+  border-radius: 6px 0 0 6px;
+}
+
+.project-row-text h3 {
+  margin-block: 0.35rem 0.9rem;
+  font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.1rem);
+}
+
+.project-row-text p + .meta {
+  margin-top: 0.75rem;
+}
+
+.project-row-text .link-list {
+  align-items: center;
+  gap: 0.75rem 1.5rem;
+  margin-top: 1.5rem;
+}
+
+/* Timeline: the line runs down the middle, and the roles take turns on each side of it */
+.timeline-area {
+  --line-x: 50%;
+  --dot: 0.9rem;
+  position: relative;
+  isolation: isolate; /* Keeps the layers below inside the timeline */
+}
+
+.timeline {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.timeline > li {
+  --role-column: 3;
+  --photo-column: 1;
+  --unfold: 1; /* Which way the role unfolds from the line: 1 is right, -1 is left */
+  --toward-line: start;
+  --away-from-line: end;
+  position: relative;
+  display: grid;
+  grid-template: auto 1fr / minmax(0, 1fr) 7.5rem minmax(0, 1fr);
+  padding-bottom: 5rem;
+}
+
+.timeline > li:nth-child(even) {
+  --role-column: 1;
+  --photo-column: 3;
+  --unfold: -1;
+  --toward-line: end;
+  --away-from-line: start;
+}
+
+.timeline > li:last-child {
+  padding-bottom: 0;
+}
+
+/* Without photos in the way, a role starts beside the end of the one before it */
+.timeline > li:not(:has(.role-photo)) + li:not(:has(.role-photo)) {
+  margin-top: -5.5rem;
+}
+
+/* Text always starts at the left of its block, and the block sits next to the line */
+.role,
+.role-dates {
+  justify-self: var(--toward-line);
+  width: min(100%, 25rem);
+}
+
+.role {
+  grid-area: 2 / var(--role-column);
+}
+
+.role-dates {
+  grid-area: 1 / var(--role-column);
+  color: var(--muted);
+  font-size: 1rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.role h3 {
+  margin-top: 0.15rem;
+  font-size: 1.5rem;
+  line-height: 1.25;
+}
+
+.role .meta {
+  margin-top: 0.2rem;
+  font-size: 1rem;
+  line-height: 1.45;
+}
+
+.role p:not(.meta) {
+  margin-top: 0.75rem;
+}
+
+.role .meta + p:not(.meta) {
+  margin-top: 1rem; /* Sets the heading apart from the text */
+}
+
+.role-photo {
+  grid-area: 1 / var(--photo-column) / span 2;
+  justify-self: var(--away-from-line);
+  width: min(100%, 25rem);
+  margin-top: 0.3rem; /* Lines up with the top of the dates */
+}
+
+.role-photo img {
+  /* At most 23rem tall, so a tall photo doesn't stretch its row, and never larger than the file */
+  width: min(100%, var(--photo-width, 100%), 23rem * var(--photo-shape, 100));
   border-radius: 6px;
 }
 
-.card h3 {
-  font-size: 1.375rem;
+.role-photo figcaption {
+  margin-top: 0.6rem;
+  font-size: 1rem;
+  line-height: 1.45;
 }
 
-/* The whole card opens the project */
-.card h3 a::after {
+/* Marks where a photo goes. Only the local dev server shows it */
+.role-photo.is-missing {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 3 / 2;
+  padding: 1rem;
+  border: 2px dashed var(--line);
+  border-radius: 6px;
+  color: var(--muted);
+  text-align: center;
+}
+
+.timeline > li::before,
+.timeline > li::after {
+  content: "";
+  position: absolute;
+  left: var(--line-x);
+}
+
+/* The line down to the next role */
+.timeline > li:not(:last-child)::before {
+  top: 0.8rem;
+  bottom: -0.8rem;
+  z-index: -1; /* Under the sun's trail */
+  width: 2px;
+  margin-left: -1px;
+  background: var(--line);
+  transform-origin: top;
+}
+
+.timeline > li::after {
+  top: 0.35rem;
+  width: var(--dot);
+  height: var(--dot);
+  margin-left: calc(var(--dot) / -2);
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+  background: var(--page);
+}
+
+/* Filled in while the role is ongoing */
+.timeline > .is-current::after {
+  background: var(--accent);
+}
+
+.is-active .role h3 {
+  color: var(--accent);
+}
+
+/* The path behind the sun, in the colors of its sunset */
+.timeline-trail {
+  position: absolute;
+  top: var(--line-top);
+  left: var(--line-x);
+  width: 4px;
+  height: var(--line-length);
+  margin-left: -2px;
+  border-radius: 2px;
+  background: linear-gradient(#f2b838, #f28c38 25%, #d8432f 50%, #c0607e 72%, #6f7fc0);
+  clip-path: inset(0 0 calc(100% - var(--travelled, 0) * 100%) 0);
+}
+
+/* A sun at the top of the timeline that turns into a moon by the end */
+.timeline-sun,
+.timeline-year {
+  position: absolute;
+  top: var(--line-top);
+  left: var(--line-x);
+  transform: translateY(calc(var(--travelled, 0) * var(--line-length)));
+}
+
+.timeline-sun {
+  --to-sunset: clamp(0, var(--travelled, 0) * 2, 1); /* First half of the way */
+  --to-night: clamp(0, var(--travelled, 0) * 2 - 1, 1); /* Second half */
+  --sunset: color-mix(in oklab, #e0503a calc(var(--to-sunset) * 100%), #ffb52e);
+  --sky-color: color-mix(in oklab, var(--moon) calc(var(--to-night) * 100%), var(--sunset));
+  width: 1.9rem;
+  height: 1.9rem;
+  margin: -0.95rem 0 0 -0.95rem;
+  border-radius: 50%;
+  background: var(--sky-color);
+  box-shadow:
+    0 0 0 0.35rem color-mix(in srgb, var(--sky-color) 35%, transparent),
+    0 0 2.5rem 0.9rem color-mix(in srgb, var(--sky-color) 55%, transparent);
+}
+
+/* The night side slides in from the left, which leaves a crescent */
+.timeline-sun::before {
   content: "";
   position: absolute;
   inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle 0.95rem at calc(-60% + var(--to-night) * 80%) 45%,
+    color-mix(in srgb, var(--moon) 22%, var(--page)) 97%,
+    transparent
+  );
 }
 
-.card h3 a:focus-visible {
-  outline: none;
+/* The year rides just below the sun */
+.timeline-year {
+  width: 5.5rem;
+  margin: 1.6rem 0 0 -2.75rem;
+  padding-block: 0.4rem;
+  background: var(--page); /* Hides the line behind the digits */
 }
 
-.card:has(a:focus-visible) {
-  outline: 3px solid var(--accent);
-  outline-offset: 6px;
-  border-radius: 6px;
+.timeline-year > div {
+  display: flex;
+  justify-content: center;
+  height: 2rem;
+  overflow: hidden;
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
 }
 
-.card p {
-  margin-top: 0.5rem;
+.timeline-year span span {
+  display: block;
+  white-space: pre;
+  transition: transform 0.7s cubic-bezier(0.3, 1.3, 0.5, 1);
 }
 
-.roles {
-  display: grid;
-  gap: 1.75rem var(--gap);
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+@media screen and (prefers-reduced-motion: no-preference) {
+  .role > *,
+  .role-dates,
+  .role-photo {
+    transition: opacity 0.6s ease-out, transform 0.8s cubic-bezier(0.2, 1.2, 0.4, 1), color 0.4s;
+  }
+
+  /* Each line follows just after the one above it */
+  .role > :nth-child(1) { transition-delay: 0.06s; }
+  .role > :nth-child(2) { transition-delay: 0.12s; }
+  .role > :nth-child(3) { transition-delay: 0.18s; }
+  .role > :nth-child(n + 4) { transition-delay: 0.24s; }
+
+  /* Roles unfold away from the line, and photos unfold to the other side */
+  .is-waiting .role > *,
+  .is-waiting .role-dates {
+    opacity: 0;
+    transform: perspective(50rem) translateX(calc(var(--unfold) * -3.5rem)) rotateY(calc(var(--unfold) * 40deg));
+  }
+
+  .is-waiting .role-photo {
+    opacity: 0;
+    transform: perspective(50rem) translateX(calc(var(--unfold) * 3.5rem)) rotateY(calc(var(--unfold) * -40deg));
+  }
+
+  /* A ring spreads from each dot as the sun reaches it */
+  .timeline > .is-reached::after {
+    animation: dot-reached 0.8s ease-out;
+  }
 }
 
-.roles p:last-child:not(.meta) {
-  margin-top: 0.4rem;
+@keyframes dot-reached {
+  from {
+    box-shadow: 0 0 0 0 var(--accent);
+  }
+
+  to {
+    box-shadow: 0 0 0 2.2rem transparent;
+  }
+}
+
+/* Too narrow for two sides: the line moves to the left edge, with everything beside it */
+@media (max-width: 54rem) {
+  .timeline-area {
+    --line-x: 0.95rem;
+  }
+
+  .timeline > li,
+  .timeline > li:nth-child(even) {
+    --role-column: 1;
+    --unfold: 1;
+    --toward-line: start;
+    --away-from-line: start;
+    grid-template: none / minmax(0, 34rem);
+    padding-bottom: 3.5rem;
+    padding-left: 2.75rem;
+  }
+
+  .timeline > li:last-child {
+    padding-bottom: 0;
+  }
+
+  .timeline > li:not(:has(.role-photo)) + li:not(:has(.role-photo)) {
+    margin-top: 0;
+  }
+
+  .role,
+  .role-dates {
+    width: 100%;
+  }
+
+  .role-photo {
+    grid-area: 3 / 1;
+    margin-top: 1.5rem;
+  }
+
+  .is-waiting .role-photo {
+    transform: translateX(-2rem); /* Same side as the text here */
+  }
+
+  .timeline-year {
+    display: none; /* No room beside the roles */
+  }
 }
 
 /* Project pages */
@@ -385,6 +885,28 @@ figcaption {
 .next-project {
   margin-top: 4rem;
   font-size: 1.25rem;
+}
+
+/* Too narrow for two columns */
+@media (max-width: 54rem) {
+  .about,
+  .project-row,
+  .project-row:nth-of-type(even) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .project-row,
+  .project-row:nth-of-type(even) {
+    padding-inline: 0;
+  }
+
+  .project-row:nth-of-type(even) .project-row-art {
+    order: 0;
+  }
+
+  .project-row-text {
+    padding-inline: var(--gap);
+  }
 }
 
 /* Project viewers */
@@ -636,18 +1158,28 @@ tbody th {
 }
 
 @media (max-width: 40rem) {
-  .cards,
-  .roles {
-    grid-template-columns: minmax(0, 1fr);
+  .hero-buttons {
+    gap: 0.75rem;
   }
 
-  .facts > div {
-    grid-template-columns: minmax(0, 1fr);
+  .hero .button:not(.icon-button) {
+    padding-inline: 0.85rem; /* Both fit side by side */
+    font-size: 1.05rem;
+  }
+
+  .site-header-row {
+    justify-content: center;
+  }
+
+  .site-header .site-name {
+    display: none; /* The menu needs the room */
   }
 
   .site-header ul {
-    gap: 0 1.1rem;
+    justify-content: center;
+    gap: 0 1.15rem;
   }
+
   .is-live .viewer-stage:not(.path-stage) {
     aspect-ratio: 4 / 3;
   }
