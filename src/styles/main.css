@@ -539,6 +539,23 @@ h1 + .lead {
   }
 }
 
+.courses {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.courses li {
+  padding: 0.35rem 0.85rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--panel);
+}
+
+.courses + p {
+  margin-top: 0.9rem;
+}
+
 /* A large drawing that runs off one side of the screen, and off the other side in the next row */
 .project-row {
   display: grid;
