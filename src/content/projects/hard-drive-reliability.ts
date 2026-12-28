@@ -16,7 +16,7 @@ const project: Project = {
   summary:
     "Do faster hard drives fail sooner? We used daily reports on more than 500,000 drives to find out, and our guess was wrong.",
   team: "Team of two",
-  art: "hard-drive-reliability.svg",
+  art: "hard-drive-reliability.webp",
   problem: [
     "Backblaze, a cloud storage company, publishes a daily health report for every drive in its data centers. We used the reports from 2013 to 2026 to ask two questions: do faster-spinning drives fail more often, and does the manufacturer matter?",
     "This was a directed study in Modeling and Simulation.",

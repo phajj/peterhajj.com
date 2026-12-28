@@ -2,7 +2,7 @@ type Month = `${number}-${number}`; // Year and month, such as "2026-06"
 
 /** A photo shown across from its role. */
 export interface RolePhoto {
-  file: string; // Path inside src/images, such as "experience/best-buy.webp". While empty, only the local dev server shows a box for it
+  file: string; // Path inside src/images/imageName.webp
   alt: string; // Describes the photo for people who can't see it
   width?: number; // Pixels. With the height, it saves space for the photo while it loads
   height?: number;
@@ -41,8 +41,8 @@ export const experience: Role[] = [
     place: "oneITz, Concord, MA",
     start: "2026-06",
     end: "2026-08",
-    text: `<p>I built an internal web app in React and TypeScript that connects to several outside services. I took it from code to deployment, using Docker, Azure Container Apps and GitHub Actions pipelines that I wrote.</p>
-<p>I also wrote a Git course for the whole company, with a practice repository for trying out real workflows. On the IT side, I managed device policies in Microsoft Intune and gave clients remote support.</p>`,
+    text: `<p>I worked on developing an internal web app in React and TypeScript that connects to several outside services and worked on deploying it with Docker, Azure Container Apps and GitHub Actions CI/CD pipelines.</p>
+<p>On the IT side, I worked on device managment policies in Microsoft Intune and remotely supported the clients through the IT Service Desk.</p>`,
   },
   {
     title: "Club President",
