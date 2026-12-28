@@ -1,5 +1,5 @@
 Logos from Devicon 2.17.0, https://github.com/devicons/devicon
-claude.svg and proxmox.svg are from Simple Icons (CC0), https://simpleicons.org. database.svg is our own. Each logo is a trademark of its owner.
+claude.svg and proxmox.svg are from Simple Icons (CC0), https://simpleicons.org. linux.svg is from https://github.com/gilbarbara/logos (CC0). database.svg is our own. Each logo is a trademark of its owner.
 
 The MIT License (MIT)
 
