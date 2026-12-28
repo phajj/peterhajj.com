@@ -37,12 +37,11 @@ export const experience: Role[] = [
   },
   {
     title: "DevOps Engineer Intern",
-    isPlaceholder: true, // Delete this line once the text is final
     place: "oneITz, Concord, MA",
     start: "2026-06",
     end: "2026-08",
     text: `<p>I worked on developing an internal web app in React and TypeScript that connects to several outside services and worked on deploying it with Docker, Azure Container Apps and GitHub Actions CI/CD pipelines.</p>
-<p>On the IT side, I worked on device managment policies in Microsoft Intune and remotely supported the clients through the IT Service Desk.</p>`,
+<p>On the IT side, I worked on device management policies in Microsoft Intune and remotely supported the clients through the IT Service Desk.</p>`,
   },
   {
     title: "Club President",
