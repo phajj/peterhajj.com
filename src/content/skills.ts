@@ -29,7 +29,7 @@ export const skills: Skill[] = [
   { name: "A-Frame", logo: "aframe" },
 
   // Infrastructure
-  { name: "Linux", logo: "linux", isDark: true },
+  { name: "Linux", logo: "linux" },
   { name: "Docker", logo: "docker" },
   { name: "Azure", logo: "azure" },
   { name: "Proxmox", logo: "proxmox" },
