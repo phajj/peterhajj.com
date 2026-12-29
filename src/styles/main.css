@@ -5,31 +5,23 @@
   font-display: swap; /* Show text right away in a system font */
 }
 
-/* Colors come from the sky in the Season and Lunar Simulation */
+/* A night sky, with the colors of the Season and Lunar Simulation */
 :root {
-  color-scheme: light dark;
-  --page: #f4f6fa;
-  --panel: #ffffff;
-  --text: #1d2036;
-  --muted: #555b78;
-  --line: #ccd3e2;
-  --link: #34488a;
-  --accent: #b4500f;
-  --wide: 68rem;
+  color-scheme: dark;
+  --page: #0e1020;
+  --panel: #191c36;
+  --text: #eceef8;
+  --muted: #b0b6d3;
+  --line: #343a60;
+  --link: #a3c9ee;
+  --blue: #5ea2ff;
+  --accent: #f6a560;
+  --stage: #1f2344;
+  --wide: 120rem; /* The menu, sections and footer of every page share these edges */
   --reading: 40rem; /* Keeps lines short enough to read comfortably */
   --gap: clamp(1.25rem, 4vw, 2.5rem);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --page: #14162a;
-    --panel: #1e2140;
-    --text: #eceef8;
-    --muted: #b0b6d3;
-    --line: #3a3f66;
-    --link: #a3c9ee;
-    --accent: #f6a560;
-  }
+  --header: 3.75rem;
+  --side: max(var(--gap), (100% - var(--wide)) / 2 + var(--gap)); /* Space beside full-width sections */
 }
 
 *,
@@ -39,7 +31,7 @@
 }
 
 html {
-  scroll-padding-top: 1.5rem;
+  scroll-padding-top: calc(var(--header) + 1.5rem); /* Clears the menu */
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -50,6 +42,8 @@ html {
 
 body {
   margin: 0;
+  min-height: 100vh;
+  min-height: 100svh;
   background: var(--page);
   color: var(--text);
   font: 400 1.0625rem/1.6 "Atkinson Hyperlegible Next", system-ui, sans-serif;
@@ -122,11 +116,20 @@ code {
 
 /* Header and footer */
 
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  border-bottom: 1px solid var(--line);
+  background: var(--page);
+}
+
+
 .skip-link {
   position: absolute;
   left: var(--gap);
   top: -4rem;
-  z-index: 1;
+  z-index: 3;
   padding: 0.5rem 1rem;
   background: var(--panel);
 }
@@ -135,27 +138,26 @@ code {
   top: 0.5rem;
 }
 
-.site-header,
+.site-header-row,
 main,
-.site-footer {
+.site-footer-row {
   max-width: var(--wide);
   margin-inline: auto;
   padding-inline: var(--gap);
 }
 
-.site-header {
+.site-header-row {
   display: flex;
-  flex-wrap: wrap;
+  align-items: center;
   justify-content: space-between;
-  gap: 0.25rem 2rem;
-  padding-block: 1.25rem;
+  gap: 0 1.5rem;
+  min-height: var(--header);
 }
 
 .site-header ul,
 .link-list,
-.stack,
-.cards,
-.roles {
+.honeycomb,
+.stack {
   padding: 0;
   list-style: none;
 }
@@ -189,171 +191,1027 @@ main,
   text-decoration: underline;
 }
 
-.site-footer {
-  margin-top: clamp(4rem, 10vw, 7rem);
-  padding-block: 2.5rem 4rem;
+.site-header nav a[aria-current] {
+  color: var(--blue);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.4em;
 }
 
-.site-footer::before {
-  content: "";
-  display: block;
-  margin-bottom: 2.5rem;
+/* The contact bar at the end of every page */
+.site-footer {
+  position: sticky;
+  top: 100vh; /* Keeps it at the bottom of the screen on pages too short to scroll */
+  margin-top: 4rem;
   border-top: 1px solid var(--line);
 }
 
+.site-footer-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 1rem;
+  min-height: 4rem;
+}
+
 .site-footer p {
-  max-width: var(--reading);
-  margin-block: 0.75rem;
+  color: var(--muted);
 }
 
 .link-list a {
   font-weight: 600;
 }
 
+/* Links that look like buttons */
+.button {
+  display: inline-block;
+  padding: 0.6rem 1.25rem;
+  border: 2px solid var(--blue);
+  border-radius: 6px;
+  color: var(--text);
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.2s, color 0.2s;
+}
+
+.button:hover {
+  background: var(--blue);
+  color: var(--page);
+}
+
+/* Opening */
+
+.hero {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  min-height: 100svh; /* Leaves room for a phone's address bar */
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 45%, #1a2350, var(--page) 70%);
+}
+
+.hero-stage {
+  position: absolute;
+  inset: 0;
+}
+
+.hero-stage canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  animation: fade-in 1.2s ease-out;
+}
+
+/* Dims the network behind the greeting, so it stays easy to read */
+.hero-stage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 46rem 17rem at 50% 50%, rgb(14 16 32 / 0.8), transparent);
+}
+
+.hero-text {
+  position: relative;
+  padding: 2rem var(--gap);
+  text-align: center;
+  pointer-events: none; /* Clicks reach the network */
+}
+
+.hero-text a {
+  pointer-events: auto;
+}
+
+.hero h1,
+.hero p {
+  font-size: clamp(1.9rem, 1rem + 4.2vw, 3.75rem);
+  font-weight: 300;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.hero strong {
+  color: var(--blue);
+  font-weight: 800;
+}
+
+.hero-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.9rem;
+  margin-top: 2.25rem;
+}
+
+.icon-buttons {
+  display: flex;
+  gap: 0.9rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hero .icon-button {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  padding: 0.6rem 0.85rem;
+}
+
+.icon-button svg {
+  width: 1.6rem;
+  height: 1.6rem;
+  fill: currentColor;
+}
+
+.hero .button {
+  background: var(--page);
+  font-size: 1.2rem;
+}
+
+.hero .button:hover {
+  background: var(--blue);
+}
+
+.hero-pause {
+  position: absolute;
+  right: 1rem;
+  bottom: 1rem;
+  background: none;
+  border-color: transparent;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
 /* Home page */
+
+/* Sections span the screen, and their content lines up in the middle */
+.home main {
+  max-width: none;
+  padding-inline: 0;
+}
+
+.band {
+  padding-inline: var(--side);
+}
+
+main > section:not(.intro) {
+  margin-top: clamp(4.5rem, 11vw, 8rem);
+}
+
+.home h2 {
+  margin-bottom: clamp(1.75rem, 4vw, 3rem);
+  font-size: clamp(2rem, 1.5rem + 2vw, 3rem);
+}
 
 .intro {
   padding-block: clamp(2rem, 7vw, 5rem) 0;
 }
 
-.intro h1 {
-  max-width: 20ch;
-}
-
 .lead {
   max-width: var(--reading);
-  margin-top: 1.25rem;
   font-size: 1.25rem;
   line-height: 1.5;
 }
 
-.intro .facts {
-  margin-block: 2rem 1.25rem;
-}
-
-.facts {
-  max-width: 52rem;
-}
-
-.facts > div {
-  display: grid;
-  grid-template-columns: 13rem 1fr;
-  gap: 0.15rem 1.5rem;
-  padding-block: 0.6rem;
-}
-
-.facts dt {
-  color: var(--muted);
-}
-
-main > section:not(.intro) {
-  margin-top: clamp(3.5rem, 9vw, 6rem);
-}
-
-main > section > h2 {
-  margin-bottom: 1.5rem;
+h1 + .lead {
+  margin-top: 1.25rem;
 }
 
 .meta {
   color: var(--muted);
 }
 
-.cards {
-  display: grid;
-  gap: clamp(2rem, 5vw, 3rem) var(--gap);
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-
-.card {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-}
-
-.card-art {
-  width: 100%;
+/* Marks text that isn't final */
+.placeholder-note {
+  width: fit-content;
+  margin-block: 0.6rem;
+  padding: 0.1rem 0.6rem;
+  border: 1px dashed var(--accent);
   border-radius: 6px;
+  color: var(--accent);
+  font-size: 1rem;
 }
 
-.card h3 {
-  font-size: 1.375rem;
-}
-
-/* The whole card opens the project */
-.card h3 a::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-}
-
-.card h3 a:focus-visible {
-  outline: none;
-}
-
-.card:has(a:focus-visible) {
-  outline: 3px solid var(--accent);
-  outline-offset: 6px;
-  border-radius: 6px;
-}
-
-.card p {
-  margin-top: 0.5rem;
-}
-
-.roles {
+.about {
   display: grid;
-  gap: 1.75rem var(--gap);
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(3rem, 5vw, 5rem) clamp(2rem, 5vw, 6rem);
 }
 
-.roles p:last-child:not(.meta) {
+.about h3 {
+  margin-bottom: 1.25rem;
+}
+
+.about h3 {
+  font-size: clamp(1.5rem, 1.1rem + 0.65vw, 1.9rem);
+}
+
+.about .about-skills h3 {
+  text-align: center; /* Centered over the honeycomb */
+}
+
+.about-text {
+  font-size: 1.05rem;
+}
+
+.about-bio > * + * {
+  margin-top: 1.5rem;
+}
+
+/* The photo, with the contact icons below it */
+.about-picture {
+  margin-bottom: 1.5rem;
+}
+
+.about-picture .icon-buttons {
+  justify-content: center;
+  gap: 0.5rem;
   margin-top: 0.4rem;
 }
 
-/* Project pages */
-
-.project-header {
-  padding-block: clamp(1.5rem, 5vw, 3.5rem) 2rem;
+.about-picture .icon-button {
+  display: grid;
+  padding: 0.6rem;
+  border: 0;
+  background: none;
+  color: var(--link);
 }
 
-.project-header .link-list {
-  margin-top: 1rem;
+.about-picture .icon-button:hover {
+  color: var(--accent);
+}
+
+.about-photo {
+  display: block;
+  width: min(100%, 26rem);
+  height: auto;
+  margin-inline: auto;
+  object-fit: cover;
+  object-position: 90% 70%; /* Keeps Peter in view when the photo is trimmed */
+  border-radius: 6px;
+}
+
+/* The photo sits beside the bio */
+@media (min-width: 60rem) {
+  .about-text {
+    display: grid;
+    grid-template-columns: 20.5rem minmax(0, 1fr);
+    column-gap: clamp(1.5rem, 2.5vw, 3rem);
+  }
+
+  /* Always exactly as tall as the bio. The photo gets what the icons leave */
+  .about-picture {
+    display: flex;
+    flex-direction: column;
+    height: 0;
+    min-height: 100%;
+    margin-bottom: 0;
+  }
+
+  .about-photo {
+    flex: 1;
+    width: 100%;
+    min-height: 0;
+  }
+
+  .about-picture .icon-buttons {
+    margin-bottom: -0.6rem; /* The icons, not their click areas, end level with the bio */
+  }
+
+  /* Trims the space above the first line and below the last, so the letters meet the photo's edges */
+  .about-bio > :first-child {
+    text-box: trim-start cap alphabetic;
+  }
+
+  .about-bio > :last-child {
+    text-box: trim-end cap alphabetic;
+  }
+}
+
+.about .lead {
+  max-width: none;
+  font-size: 1.15rem;
+}
+
+/* 19 hexagons that make one big hexagon, in rows of 3, 4, 5, 4 and 3 */
+.honeycomb {
+  --hex: min(7.5rem, 17vw); /* Width of one tile. Its height is 1.1547 times that */
+  --hex-gap: 0.4rem;
+  display: grid;
+  grid-template-columns: repeat(10, calc((var(--hex) - var(--hex-gap)) / 2)); /* A tile spans two, so rows can shift by half a tile */
+  justify-content: center;
+  gap: var(--hex-gap);
+  padding-bottom: calc(var(--hex) * 0.2887);
+}
+
+.honeycomb li {
+  position: relative;
+  display: grid;
+  grid-column: auto / span 2;
+  justify-items: center;
+  align-content: center;
+  gap: 0.5rem;
+  height: calc(var(--hex) * 1.1547);
+  margin-bottom: calc(var(--hex) * -0.2887); /* Rows fit into each other by a quarter of a tile */
+  background: #3b4a86;
+  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+  font-size: 1rem;
+  line-height: 1.2;
+  text-align: center;
+  transition: background 0.2s;
+}
+
+/* The inside of a tile. What shows around it is the border */
+.honeycomb li::before {
+  content: "";
+  position: absolute;
+  inset: 2px;
+  z-index: -1;
+  background: var(--panel);
+  clip-path: inherit;
+  transition: background 0.2s;
+}
+
+.honeycomb li:hover {
+  background: var(--accent);
+}
+
+.honeycomb li:hover::before {
+  background: #232a55;
+}
+
+/* Where each row starts */
+.honeycomb li:nth-child(1),
+.honeycomb li:nth-child(17) {
+  grid-column-start: 3;
+}
+
+.honeycomb li:nth-child(4),
+.honeycomb li:nth-child(13) {
+  grid-column-start: 2;
+}
+
+.honeycomb li:nth-child(8) {
+  grid-column-start: 1;
+}
+
+.honeycomb img {
+  width: calc(var(--hex) * 0.4);
+  height: calc(var(--hex) * 0.4);
+}
+
+.honeycomb .is-dark {
+  filter: invert(1); /* Turns a black logo white */
+}
+
+/* Phones: a taller hexagon, in rows of 1, 2, 3, 2, 3, 2, 3, 2 and 1 */
+@media (max-width: 40rem) {
+  .honeycomb {
+    --hex: min(7.5rem, 27.5vw);
+    grid-template-columns: repeat(6, calc((var(--hex) - var(--hex-gap)) / 2));
+  }
+
+  .honeycomb li {
+    font-size: 0.9rem;
+  }
+
+  .honeycomb li:nth-child(n) {
+    grid-column-start: auto;
+  }
+
+  .honeycomb li:nth-child(1),
+  .honeycomb li:nth-child(19) {
+    grid-column-start: 3;
+  }
+
+  .honeycomb li:nth-child(5n + 2) {
+    grid-column-start: 2;
+  }
+
+  .honeycomb li:nth-child(5n + 4):not(:last-child) {
+    grid-column-start: 1;
+  }
+}
+
+/* The text and the honeycomb side by side, starting and ending level */
+@media (min-width: 85.3rem) {
+  .about {
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: clamp(2rem, 2.8vw, 3.5rem);
+  }
+
+  .about-text {
+    font-size: clamp(0.95rem, 0.52rem + 0.505vw, 1.125rem); /* Has to fit beside the honeycomb */
+    grid-template-columns: clamp(14.5rem, 62.5vw - 39.1rem, 29.4rem) minmax(0, 1fr); /* A wider photo makes the bio too tall */
+  }
+
+  /* Spreads the paragraphs out, so the bio starts and ends level with the honeycomb */
+  .about-bio {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 0.75rem;
+    line-height: 1.5;
+  }
+
+  .about .about-bio > * {
+    margin-block: 0;
+  }
+
+  .about .about-skills h3 {
+    text-box: trim-start cap alphabetic;
+  }
+
+  .about .lead {
+    font-size: 1.1em;
+    line-height: 1.4;
+  }
+
+  .honeycomb {
+    --hex: min(8rem, 4vw + 3.2rem); /* Leaves room for the text */
+  }
+
+  .honeycomb li {
+    font-size: max(0.9rem, var(--hex) * 0.125); /* Grows with the tiles */
+  }
+}
+
+/* A large drawing that runs off one side of the screen, and off the other side in the next row */
+.project-row {
+  display: grid;
+  gap: clamp(1.5rem, 5vw, 4rem);
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  align-items: center;
+  padding-right: var(--side);
+}
+
+.project-row + .project-row {
+  margin-top: clamp(3.5rem, 8vw, 6.5rem);
+}
+
+.project-row:nth-of-type(even) {
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  padding-right: 0;
+  padding-left: var(--side);
+}
+
+.project-row:nth-of-type(even) .project-row-art {
+  order: 1;
+}
+
+/* On large screens the drawing gets half, so a row still fits on the screen */
+@media (min-width: 90rem) {
+  .project-row,
+  .project-row:nth-of-type(even) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.project-row-art {
+  padding: clamp(1.25rem, 5vw, 4rem);
+  padding-left: 0;
+  background: linear-gradient(100deg, #1c3f8f, #2b62c9);
+}
+
+.project-row:nth-of-type(even) .project-row-art {
+  padding-right: 0;
+  padding-left: clamp(1.25rem, 5vw, 4rem);
+  background: linear-gradient(260deg, #1c3f8f, #2b62c9);
+}
+
+.project-row-art img {
+  width: 100%;
+  border-radius: 0 6px 6px 0;
+}
+
+.project-row:nth-of-type(even) .project-row-art img {
+  border-radius: 6px 0 0 6px;
+}
+
+.project-row-text h3 {
+  margin-block: 0.35rem 0.9rem;
+  font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.1rem);
+}
+
+.project-row-text p + .meta {
+  margin-top: 0.75rem;
+}
+
+.project-row-text .link-list {
+  align-items: center;
+  gap: 0.75rem 1.5rem;
+  margin-top: 1.5rem;
+}
+
+/* Stays at the bottom of the screen while the timeline scrolls by, then rests below it */
+.jump-button {
+  position: sticky;
+  bottom: 1.25rem;
+  z-index: 1;
+  display: block;
+  width: fit-content;
+  margin: 2rem 0 0 auto; /* On the right, clear of the timeline's line */
+  background: var(--page); /* Hides the text scrolling behind it */
+}
+
+/* Timeline: the line runs down the middle, and the roles take turns on each side of it */
+.timeline-area {
+  --line-x: 50%;
+  --dot: 0.9rem;
+  position: relative;
+  isolation: isolate; /* Keeps the layers below inside the timeline */
+}
+
+.timeline {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.timeline > li {
+  --role-column: 3;
+  --photo-column: 1;
+  --unfold: 1; /* Which way the role unfolds from the line: 1 is right, -1 is left */
+  --toward-line: start;
+  --away-from-line: end;
+  position: relative;
+  display: grid;
+  grid-template: auto 1fr / minmax(0, 1fr) 7.5rem minmax(0, 1fr);
+  padding-bottom: 5rem;
+}
+
+.timeline > li:nth-child(even) {
+  --role-column: 1;
+  --photo-column: 3;
+  --unfold: -1;
+  --toward-line: end;
+  --away-from-line: start;
+}
+
+.timeline > li:last-child {
+  padding-bottom: 0;
+}
+
+/* Without photos in the way, a role starts beside the end of the one before it */
+.timeline > li:not(:has(.role-photo)) + li:not(:has(.role-photo)) {
+  margin-top: -5.5rem;
+}
+
+/* Text always starts at the left of its block, and the block sits next to the line */
+.role,
+.role-dates {
+  justify-self: var(--toward-line);
+  width: min(100%, 25rem);
+}
+
+.role {
+  grid-area: 2 / var(--role-column);
+}
+
+.role-dates {
+  grid-area: 1 / var(--role-column);
+  color: var(--muted);
+  font-size: 1rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.role h3 {
+  margin-top: 0.15rem;
+  font-size: 1.5rem;
+  line-height: 1.25;
+}
+
+.role .meta {
+  margin-top: 0.2rem;
+  font-size: 1rem;
+  line-height: 1.45;
+}
+
+.role p:not(.meta) {
+  margin-top: 0.75rem;
+}
+
+.role .meta + p:not(.meta) {
+  margin-top: 1rem; /* Sets the heading apart from the text */
+}
+
+.role-photo {
+  grid-area: 1 / var(--photo-column) / span 2;
+  justify-self: var(--away-from-line);
+  width: min(100%, 25rem);
+  margin-top: 0.3rem; /* Lines up with the top of the dates */
+}
+
+.role-photo img {
+  /* At most 23rem tall, so a tall photo doesn't stretch its row, and never larger than the file */
+  width: min(100%, var(--photo-width, 100%), 23rem * var(--photo-shape, 100));
+  border-radius: 6px;
+}
+
+.role-photo figcaption {
+  margin-top: 0.6rem;
+  font-size: 1rem;
+  line-height: 1.45;
+}
+
+/* Marks where a photo goes. Only the local dev server shows it */
+.role-photo.is-missing {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 3 / 2;
+  padding: 1rem;
+  border: 2px dashed var(--line);
+  border-radius: 6px;
+  color: var(--muted);
+  text-align: center;
+}
+
+.timeline > li::before,
+.timeline > li::after {
+  content: "";
+  position: absolute;
+  left: var(--line-x);
+}
+
+/* The line down to the next role */
+.timeline > li:not(:last-child)::before {
+  top: 0.8rem;
+  bottom: -0.8rem;
+  z-index: -1; /* Under the sun's trail */
+  width: 2px;
+  margin-left: -1px;
+  background: var(--line);
+  transform-origin: top;
+}
+
+.timeline > li::after {
+  top: 0.35rem;
+  width: var(--dot);
+  height: var(--dot);
+  margin-left: calc(var(--dot) / -2);
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+  background: var(--page);
+}
+
+/* Filled in while the role is ongoing */
+.timeline > .is-current::after {
+  background: var(--accent);
+}
+
+.is-active .role h3 {
+  color: var(--accent);
+}
+
+/* The path behind the sun */
+.timeline-trail {
+  position: absolute;
+  top: var(--line-top);
+  left: var(--line-x);
+  width: 4px;
+  height: var(--line-length);
+  margin-left: -2px;
+  border-radius: 2px;
+  background: var(--accent);
+  clip-path: inset(0 0 calc(100% - var(--travelled, 0) * 100%) 0);
+}
+
+/* A sun that follows the scrolling down the line */
+.timeline-sun,
+.timeline-year {
+  position: absolute;
+  top: var(--line-top);
+  left: var(--line-x);
+  transform: translateY(calc(var(--travelled, 0) * var(--line-length)));
+}
+
+.timeline-sun {
+  width: 1.9rem;
+  height: 1.9rem;
+  margin: -0.95rem 0 0 -0.95rem;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow:
+    0 0 0 0.35rem color-mix(in srgb, var(--accent) 35%, transparent),
+    0 0 2.5rem 0.9rem color-mix(in srgb, var(--accent) 55%, transparent);
+}
+
+/* The year rides just below the sun */
+.timeline-year {
+  width: 5.5rem;
+  margin: 1.6rem 0 0 -2.75rem;
+  padding-block: 0.4rem;
+  background: var(--page); /* Hides the line behind the digits */
+}
+
+.timeline-year > div {
+  display: flex;
+  justify-content: center;
+  height: 2rem;
+  overflow: hidden;
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.timeline-year span span {
+  display: block;
+  white-space: pre;
+  transition: transform 0.7s cubic-bezier(0.3, 1.3, 0.5, 1);
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  .role > *,
+  .role-dates,
+  .role-photo {
+    transition: opacity 0.6s ease-out, transform 0.8s cubic-bezier(0.2, 1.2, 0.4, 1), color 0.4s;
+  }
+
+  /* Each line follows just after the one above it */
+  .role > :nth-child(1) { transition-delay: 0.06s; }
+  .role > :nth-child(2) { transition-delay: 0.12s; }
+  .role > :nth-child(3) { transition-delay: 0.18s; }
+  .role > :nth-child(n + 4) { transition-delay: 0.24s; }
+
+  /* Roles unfold away from the line, and photos unfold to the other side */
+  .is-waiting .role > *,
+  .is-waiting .role-dates {
+    opacity: 0;
+    transform: perspective(50rem) translateX(calc(var(--unfold) * -3.5rem)) rotateY(calc(var(--unfold) * 40deg));
+  }
+
+  .is-waiting .role-photo {
+    opacity: 0;
+    transform: perspective(50rem) translateX(calc(var(--unfold) * 3.5rem)) rotateY(calc(var(--unfold) * -40deg));
+  }
+
+  /* A ring spreads from each dot as the sun reaches it */
+  .timeline > .is-reached::after {
+    animation: dot-reached 0.8s ease-out;
+  }
+}
+
+@keyframes dot-reached {
+  from {
+    box-shadow: 0 0 0 0 var(--accent);
+  }
+
+  to {
+    box-shadow: 0 0 0 2.2rem transparent;
+  }
+}
+
+/* Too narrow for two sides: the line moves to the left edge, with everything beside it */
+@media (max-width: 54rem) {
+  .timeline-area {
+    --line-x: 0.95rem;
+  }
+
+  .timeline > li,
+  .timeline > li:nth-child(even) {
+    --role-column: 1;
+    --unfold: 1;
+    --toward-line: start;
+    --away-from-line: start;
+    grid-template: none / minmax(0, 34rem);
+    padding-bottom: 3.5rem;
+    padding-left: 2.75rem;
+  }
+
+  .timeline > li:last-child {
+    padding-bottom: 0;
+  }
+
+  .timeline > li:not(:has(.role-photo)) + li:not(:has(.role-photo)) {
+    margin-top: 0;
+  }
+
+  .role,
+  .role-dates {
+    width: 100%;
+  }
+
+  .role-photo {
+    grid-area: 3 / 1;
+    margin-top: 1.5rem;
+  }
+
+  .is-waiting .role-photo {
+    transform: translateX(-2rem); /* Same side as the text here */
+  }
+
+  .timeline-year {
+    display: none; /* No room beside the roles */
+  }
+}
+
+/* Project pages: headings on the left, with content that fills the row from edge to edge */
+
+/* The banner needs the full width, so the parts below it set their own edges */
+.project-page main {
+  max-width: none;
+  padding-inline: 0;
+}
+
+.project,
+.next-project {
+  max-width: var(--wide);
+  margin-inline: auto;
+  padding-inline: var(--gap);
+}
+
+/* The banner spans the window, with the project's drawing fading in behind the text */
+.project-banner {
+  position: relative;
+  display: grid;
+  align-items: center;
+  min-height: clamp(12rem, 17vw, 16rem);
+  overflow: hidden;
+  border-bottom: 1px solid var(--line);
+  background: var(--panel);
+}
+
+.project-banner-art {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 44%; /* Starts where the text ends */
+  height: 100%;
+  object-fit: cover;
+  mask-image: linear-gradient(to right, transparent, #000 45%);
+}
+
+.project-banner-text {
+  position: relative; /* Stays above the drawing */
+  width: 100%;
+  max-width: var(--wide);
+  margin-inline: auto;
+  padding: 1.5rem var(--gap);
+}
+
+.project-banner-text > * {
+  max-width: min(48rem, 52vw);
+}
+
+.project-banner h1 {
+  font-size: clamp(1.9rem, 1.2rem + 2.2vw, 3rem);
+}
+
+.project-banner h1 + .lead {
+  margin-top: 0.6rem;
+}
+
+.project-links {
+  margin-top: 1.5rem;
+}
+
+.project > section {
+  margin-top: clamp(3.5rem, 7vw, 5.5rem);
+}
+
+.project > .project-links + section {
+  margin-top: 1.5rem;
+}
+
+.project h2 + * {
+  margin-top: 1.5rem;
+}
+
+.project p + p {
+  margin-top: 0.75rem;
 }
 
 .project-art {
   width: 100%;
-  max-width: var(--reading);
+  max-width: 56rem;
+  margin-inline: auto;
   border-radius: 6px;
 }
 
-.project-body {
-  max-width: var(--reading);
+.project figure img {
+  width: 100%;
+  border-radius: 6px;
 }
 
-.project-body section {
-  margin-top: 3rem;
+.columns {
+  display: grid;
+  gap: 1rem clamp(2rem, 5vw, 4rem);
 }
 
-.project-body h2 + * {
-  margin-top: 1rem;
+.project .columns p {
+  margin-block: 0; /* Columns start at the same height */
 }
 
-.project-body h3 {
-  margin-top: 1.75rem;
+.columns p:only-child {
+  max-width: 48rem;
 }
 
-.project-body p + p,
-.project-body h3 + p {
+.beside-image {
+  display: grid;
+  align-items: start;
+  gap: 1.5rem clamp(2rem, 5vw, 4rem);
+}
+
+/* Without a picture beside it, the overview has room for larger text */
+.overview > .columns {
+  grid-auto-flow: row; /* Paragraphs stay under each other at every width */
+  font-size: 1.25rem;
+}
+
+/* A picture in place of the overview, such as a poster */
+.large-picture figure {
+  max-width: 84rem;
+  margin-inline: auto;
+}
+
+.parts {
+  display: grid;
+  gap: 1.5rem clamp(1.25rem, 2.5vw, 2rem);
+  padding: 0;
+  list-style: none;
+}
+
+.parts li {
+  padding-top: 0.9rem;
+  border-top: 3px solid var(--accent);
+}
+
+.decisions {
+  display: grid;
+  gap: clamp(1rem, 2vw, 1.5rem);
+}
+
+.decisions > div {
+  padding: clamp(1.25rem, 2.5vw, 2rem);
+  border-radius: 6px;
+  background: var(--panel);
+}
+
+.decisions p {
   margin-top: 0.6rem;
 }
 
-.project-body section > ul:not(.stack) {
+.decisions-row {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.findings {
+  display: grid;
+  gap: 1rem clamp(2.5rem, 5vw, 4rem);
   padding-left: 1.25rem;
 }
 
-.project-body li + li {
-  margin-top: 0.4rem;
+.findings li::marker {
+  color: var(--accent);
+}
+
+/* The math behind a project, told in numbered panels */
+.model {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr); /* Long equations can't widen the page */
+  gap: clamp(1rem, 2vw, 1.5rem);
+}
+
+.model > div {
+  padding: clamp(1.25rem, 2.5vw, 2rem);
+  border-radius: 6px;
+  background: var(--panel);
+}
+
+.model p {
+  max-width: 48rem;
+  margin-top: 0.6rem;
+}
+
+.model dl {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem clamp(2rem, 4vw, 4rem);
+  margin-block: 1.25rem;
+}
+
+.model dt {
+  color: var(--accent);
+}
+
+.model dd {
+  overflow-x: auto; /* Long equations scroll on narrow screens */
+  padding-block: 0.4rem;
+}
+
+.model math {
+  width: fit-content; /* Starts at the left instead of the center */
+  font-size: 1.3em;
 }
 
 .gallery {
@@ -361,23 +1219,21 @@ main > section > h2 {
   gap: 1.5rem;
 }
 
-.gallery img {
-  border-radius: 6px;
-}
-
 figcaption {
   margin-top: 0.5rem;
   color: var(--muted);
 }
 
-.project-body .stack {
+.project .stack {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.25rem 1.25rem;
+  gap: 0.6rem;
 }
 
-.project-body .stack li {
-  margin: 0;
+.project .stack li {
+  padding: 0.3rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
 }
 
 .next-project {
@@ -385,17 +1241,394 @@ figcaption {
   font-size: 1.25rem;
 }
 
+@media (min-width: 40rem) {
+  .parts {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (min-width: 54rem) {
+  .columns {
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
+  }
+
+  .beside-image {
+    grid-template-columns: minmax(0, 40rem) minmax(0, 32rem); /* Short lines, with the picture close by */
+  }
+
+  .decisions,
+  .findings,
+  .model,
+  .model .is-wide dl {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .model .is-wide {
+    grid-column: 1 / -1;
+  }
+
+  /* Wider pictures get more of the row, so they all end up equally tall */
+  .gallery {
+    display: flex;
+  }
+
+  .gallery figure {
+    flex: var(--shape) 1 0;
+    min-width: 0;
+  }
+
+  /* Three or more pictures go in rows of three */
+  .gallery:has(figure:nth-child(3)) {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 68rem) {
+  .parts {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .decisions {
+    grid-template-columns: repeat(var(--per-row), 1fr);
+  }
+
+  /* The cards stretch to the picture's height */
+  .decisions-row {
+    grid-template-columns: minmax(0, 1fr) 25rem;
+  }
+
+  .decisions-row .decisions {
+    font-size: clamp(1.15rem, 0.4rem + 0.9vw, 1.5rem); /* Grows with the cards, to fill them */
+  }
+}
+
+@media (min-width: 80rem) {
+  .model .is-wide dl {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr) minmax(0, 1fr); /* The longest equation is in the middle */
+  }
+}
+
 @media (max-width: 40rem) {
-  .cards,
-  .roles {
+  .model math {
+    font-size: 0.95em; /* The longest equation fits without scrolling */
+  }
+}
+
+/* Too narrow for the banner's text and drawing side by side, so the drawing is dimmed behind the text */
+@media (max-width: 68rem) {
+  .project-banner-art {
+    width: 100%;
+    opacity: 0.15;
+    mask-image: none;
+  }
+
+  .project-banner-text > * {
+    max-width: 38rem;
+  }
+}
+
+/* Too narrow for two columns */
+@media (max-width: 54rem) {
+  .project-row,
+  .project-row:nth-of-type(even) {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .facts > div {
-    grid-template-columns: minmax(0, 1fr);
+  .project-row,
+  .project-row:nth-of-type(even) {
+    padding-inline: 0;
+  }
+
+  .project-row:nth-of-type(even) .project-row-art {
+    order: 0;
+  }
+
+  .project-row-text {
+    padding-inline: var(--gap);
+  }
+}
+
+/* Project viewers */
+
+.viewer > p,
+.viewer-text {
+  max-width: 48rem;
+  margin-top: 0.75rem;
+}
+
+.viewer > .viewer-text {
+  margin-top: 1.5rem;
+}
+
+.viewer-stage {
+  margin-top: 1.5rem;
+}
+
+.is-live .viewer-stage:not(.path-stage) {
+  aspect-ratio: 2 / 1;
+  width: 100%;
+  max-height: 75vh; /* Fits on the screen with its controls */
+  overflow: hidden;
+  border-radius: 6px;
+  background: var(--stage);
+}
+
+.viewer-stage canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+[data-viewer="photo-sphere"] .viewer-stage canvas {
+  cursor: grab;
+  touch-action: pan-y; /* Swiping up and down still scrolls the page */
+}
+
+[data-viewer="photo-sphere"] .viewer-stage canvas:active {
+  cursor: grabbing;
+}
+
+.viewer-stage canvas:focus-visible {
+  outline-offset: -5px; /* The stage would cut it off */
+}
+
+.viewer-panel:not([hidden]) {
+  display: grid;
+  gap: 1rem;
+  justify-items: center;
+  margin-top: 1.5rem;
+  text-align: center;
+}
+
+.viewer-panel .choices,
+.viewer-panel .button-row {
+  justify-content: center;
+}
+
+@media (min-width: 54rem) {
+  /* The 360 view and its flat picture sit side by side, equally tall */
+  [data-viewer="photo-sphere"].is-live {
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+    column-gap: 1.5rem;
+  }
+
+  [data-viewer="photo-sphere"].is-live > :not(.viewer-stage, .viewer-panel) {
+    grid-column: 1 / -1;
+    width: 100%;
+  }
+
+  [data-viewer="photo-sphere"].is-live .viewer-stage {
+    position: relative;
+    aspect-ratio: auto;
+  }
+
+  [data-viewer="photo-sphere"].is-live .viewer-stage canvas {
+    position: absolute;
+    inset: 0;
+  }
+
+  [data-viewer="photo-sphere"] .viewer-panel {
+    align-content: space-between;
+  }
+}
+
+input[type="radio"] {
+  width: 1.15rem;
+  height: 1.15rem;
+  margin: 0 0.35rem 0 0;
+  accent-color: var(--accent);
+}
+
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.choices legend {
+  padding: 0;
+}
+
+.choices label {
+  display: flex;
+  align-items: center;
+  min-height: 2rem;
+}
+
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+button {
+  padding: 0.5rem 0.9rem;
+  border: 1px solid var(--muted);
+  border-radius: 6px;
+  background: var(--panel);
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+
+button:hover:not(:disabled) {
+  border-color: var(--accent);
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.viewer-readout {
+  width: 100%;
+}
+
+.flat-map {
+  width: 100%;
+}
+
+.flat-map canvas {
+  display: block;
+  width: 100%;
+  aspect-ratio: 2 / 1;
+  border-radius: 6px;
+}
+
+.path-stage {
+  display: grid;
+  grid-template-columns: 15rem 1fr;
+  gap: 1rem var(--gap);
+}
+
+.path-steps {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+.path-steps button {
+  width: 100%;
+  border-color: transparent;
+  background: none;
+  text-align: left;
+  counter-increment: step;
+}
+
+.path-steps button::before {
+  content: counter(step) ". ";
+  color: var(--muted);
+}
+
+.path-steps .is-done {
+  color: var(--muted);
+}
+
+.path-steps [aria-current] {
+  border-color: var(--accent);
+  background: var(--panel);
+  font-weight: 650;
+}
+
+.path-detail {
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border-radius: 6px;
+  background: var(--panel);
+}
+
+.path-place {
+  color: var(--muted);
+}
+
+.path-data {
+  margin-block: 0.75rem 1.25rem;
+  font: 500 clamp(1.1rem, 0.9rem + 1vw, 1.6rem) / 1.35 ui-monospace, monospace;
+  overflow-wrap: anywhere;
+}
+
+details {
+  margin-top: 0.75rem;
+}
+
+summary {
+  padding-block: 0.3rem;
+  cursor: pointer;
+}
+
+table {
+  width: 100%;
+  margin-top: 0.75rem;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+caption {
+  padding-bottom: 0.5rem;
+  color: var(--muted);
+  text-align: left;
+}
+
+th,
+td {
+  padding: 0.4rem 0.5rem 0.4rem 0;
+  border-top: 1px solid var(--line);
+  text-align: left;
+}
+
+thead th {
+  border-top: 0;
+}
+
+tbody th {
+  font-weight: 400;
+}
+
+@media (max-width: 40rem) {
+  .site-footer {
+    font-size: 0.9rem; /* Keeps the bar on one line */
+  }
+
+  .site-footer .link-list,
+  .site-footer-row {
+    column-gap: 0.75rem;
+  }
+
+  .hero-buttons {
+    gap: 0.75rem;
+  }
+
+  .hero .button:not(.icon-button) {
+    padding-inline: 0.85rem; /* Both fit side by side */
+    font-size: 1.05rem;
+  }
+
+  .site-header-row {
+    justify-content: center;
+  }
+
+  .site-header .site-name {
+    display: none; /* The menu needs the room */
   }
 
   .site-header ul {
-    gap: 0 1.1rem;
+    justify-content: center;
+    gap: 0 1.15rem;
+  }
+
+  .is-live .viewer-stage:not(.path-stage) {
+    aspect-ratio: 4 / 3;
+  }
+
+  .path-stage {
+    grid-template-columns: minmax(0, 1fr);
   }
 }

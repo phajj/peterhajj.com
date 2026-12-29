@@ -20,14 +20,14 @@ Only facts that appear on the public site belong here.
 ## Featured projects
 
 - **[Spatial Computing Lab Website](https://github.com/phajj/spatial-computing-lab-website):** solo. Viewer: a 360 viewer.
-- **[Hard Drive Reliability Analysis](https://github.com/phajj/Hard-Drive-Reliability-Analysis):** team of two. Peter's parts: sampling, manufacturer comparison, failure-rate models, results site. Viewer: a spinning drive with an age slider, plus the poster and a link to the paper.
-- **[VAMPIRE Music Player](https://github.com/phajj/VAMPIRE-Music-Player):** team of three. Peter's parts: microphone listener, wake word detection, Maven build, most of the UML. Viewer: the path of a voice command.
-- **[Season and Lunar Simulation](https://github.com/phajj/Hajj-Higgins-Salamanca-CSC3210-FinalProject):** team of three. Peter's parts: project manager, calendar, sun and moon cycle, campfire time travel, pause menu. Viewer: a live sky.
+- **[Hard Drive Reliability Analysis](https://github.com/phajj/Hard-Drive-Reliability-Analysis):** team of two. Peter's parts: sampling, manufacturer comparison, failure-rate models, results site. No viewer: the project poster and a results site screenshot, plus a link to the paper.
+- **[VAMPIRE Music Player](https://github.com/phajj/VAMPIRE-Music-Player):** team of three. Peter's parts: project manager, microphone listener, wake word detection, Maven build, most of the UML. Viewer: the path of a voice command.
+- **[Season and Lunar Simulation](https://github.com/phajj/Hajj-Higgins-Salamanca-CSC3210-FinalProject):** team of three. Peter's parts: project manager, calendar, sun and moon cycle, campfire time travel, pause menu. No viewer: screenshots from the user manual.
 
 ## Stack
 
 - Plain HTML, CSS and TypeScript in `src/`, with no framework. Vite builds it to static files in `dist/`.
-- Three.js, only inside project viewers.
+- Three.js, only in the home page opening (`src/hero/`) and the project viewers.
 - Hosted on Cloudflare Workers static assets, on the free plan.
 
 ## Rules
@@ -50,7 +50,9 @@ Only facts that appear on the public site belong here.
 
 ## Design
 
-- The main site is clean and simple. The creative part is the interactive viewer on each project page.
+- The home page opens with a full-screen interactive network, then About, Experience and Projects. Every page ends with a bar that has the contact links and copyright. Its layout is inspired by benscott.dev, with our own code and artwork.
+- The site is dark only. Blue is the main color and orange the accent.
+- Each project page has its own interactive viewer, except Hard Drive Reliability Analysis, which shows its poster, and Season and Lunar Simulation, which shows screenshots.
 - Pages must load and read fine without JavaScript, WebGL or the viewer.
 - Every viewer has a still image and a text version, and loads only on its own page.
 - Support phones, keyboards, screen readers and reduced motion.
@@ -59,7 +61,7 @@ Only facts that appear on the public site belong here.
 ## Workflow
 
 - `main` only changes through pull requests. Keep each one small.
-- Name branches with a prefix, such as `feat/live-sky` or `docs/readme`.
+- Name branches with a prefix, such as `feat/project-pages` or `docs/readme`.
 - Commit messages are one prefixed subject line, such as `feat: add project pages`, with no body and no co-author line.
 - Get Peter's approval before every commit, push and merge.
 - Check the current Cloudflare docs before changing hosting, since limits and commands change.
