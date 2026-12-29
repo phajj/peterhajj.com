@@ -41,7 +41,7 @@ function checkProject(project: Project, file: string): void {
   // Every drawing and picture has to exist
   const pictures = [...(project.images ?? []), project.problemImage ?? [], project.decisionsImage ?? []].flat();
   const stills = pictures.flatMap((picture) => picture.still ?? []);
-  const images = [project.art, ...pictures.map((picture) => picture.file), ...stills];
+  const images = [project.art, project.bannerArt ?? [], ...pictures.map((picture) => picture.file), ...stills].flat();
   for (const image of images) {
     if (!existsSync(join(SOURCE, "images", image)))
       throw new Error(`src/content/projects/${file} uses "${image}", which is not in src/images.`);

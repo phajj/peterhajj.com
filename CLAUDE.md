@@ -21,7 +21,7 @@ Only facts that appear on the public site belong here.
 
 - **[Spatial Computing Lab Website](https://github.com/phajj/spatial-computing-lab-website):** solo. Viewer: a 360 viewer.
 - **[Hard Drive Reliability Analysis](https://github.com/phajj/Hard-Drive-Reliability-Analysis):** team of two. Peter's parts: sampling, manufacturer comparison, failure-rate models, results site. No viewer: the project poster and a results site screenshot, plus a link to the paper.
-- **[VAMPIRE Music Player](https://github.com/phajj/VAMPIRE-Music-Player):** team of three. Peter's parts: microphone listener, wake word detection, Maven build, most of the UML. Viewer: the path of a voice command.
+- **[VAMPIRE Music Player](https://github.com/phajj/VAMPIRE-Music-Player):** team of three. Peter's parts: project manager, microphone listener, wake word detection, Maven build, most of the UML. Viewer: the path of a voice command.
 - **[Season and Lunar Simulation](https://github.com/phajj/Hajj-Higgins-Salamanca-CSC3210-FinalProject):** team of three. Peter's parts: project manager, calendar, sun and moon cycle, campfire time travel, pause menu. No viewer: screenshots from the user manual.
 
 ## Stack

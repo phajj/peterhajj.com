@@ -221,7 +221,7 @@ export function renderProjectPage(template: string, project: Project, next: Proj
     slug: project.slug,
     title: project.title,
     summary: project.summary,
-    art: project.art,
+    bannerArt: project.bannerArt ?? project.art,
     description: escapeAttribute(project.summary),
     team: project.context ? `${project.team} · ${project.context}` : project.team,
     placeholderNote: renderPlaceholderNote(project.isPlaceholder, "All of the text on this page is placeholder text"),

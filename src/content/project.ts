@@ -40,6 +40,7 @@ export interface Project {
   team: string;
   context?: string; // What the project was for, such as a course. Shown at the top of the project page
   art: string; // Drawing in src/images, shown on the home page and at the top of the project page
+  bannerArt?: string; // Replaces the drawing at the top of the project page
   problem?: string[]; // The overview at the top of the project page
   problemImage?: ProjectImage; // Shown beside the overview, or large in its place when there is no overview
   partsTitle?: string; // Heading above the parts, "My contributions" by default

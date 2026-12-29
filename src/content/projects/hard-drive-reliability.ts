@@ -59,7 +59,7 @@ ${step("95% confidence interval", math(brackets(frac(chiSquared("0.025", row(num
 
 const project: Project = {
   slug: "hard-drive-reliability",
-  order: 2,
+  order: 3,
   title: "Hard Drive Reliability Analysis",
   summary:
     "A statistical study of hard drive failure rates. We compared spin speeds and manufacturers using 13 years of data center records, then modeled how failure rates change with age.",

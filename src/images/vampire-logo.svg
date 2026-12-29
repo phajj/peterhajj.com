@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400">
+  <rect width="640" height="400" fill="#2b1d4a"/>
+  <!-- The sound wave, with the wake word in orange -->
+  <g transform="translate(320 200) scale(0.9) translate(-1045 -205)">
+    <rect x="885" y="192" width="12" height="26" rx="6" fill="#7d6aa3"/>
+    <rect x="907" y="183" width="12" height="44" rx="6" fill="#7d6aa3"/>
+    <rect x="929" y="190" width="12" height="30" rx="6" fill="#7d6aa3"/>
+    <rect x="951" y="157" width="12" height="96" rx="6" fill="#f28c38"/>
+    <rect x="973" y="130" width="12" height="150" rx="6" fill="#f28c38"/>
+    <rect x="995" y="149" width="12" height="112" rx="6" fill="#f28c38"/>
+    <rect x="1017" y="168" width="12" height="74" rx="6" fill="#efe8fb"/>
+    <rect x="1039" y="121" width="12" height="168" rx="6" fill="#efe8fb"/>
+    <rect x="1061" y="105" width="12" height="200" rx="6" fill="#efe8fb"/>
+    <rect x="1083" y="141" width="12" height="128" rx="6" fill="#efe8fb"/>
+    <rect x="1105" y="117" width="12" height="176" rx="6" fill="#efe8fb"/>
+    <rect x="1127" y="159" width="12" height="92" rx="6" fill="#efe8fb"/>
+    <rect x="1149" y="185" width="12" height="40" rx="6" fill="#7d6aa3"/>
+    <rect x="1171" y="178" width="12" height="54" rx="6" fill="#7d6aa3"/>
+    <rect x="1193" y="193" width="12" height="24" rx="6" fill="#7d6aa3"/>
+  </g>
+</svg>

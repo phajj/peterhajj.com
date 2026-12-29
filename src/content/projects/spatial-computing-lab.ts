@@ -2,7 +2,7 @@ import type { Project } from "../project";
 
 const project: Project = {
   slug: "spatial-computing-lab",
-  order: 1,
+  order: 2,
   isPlaceholder: true, // Delete this line once the text is final
   title: "Spatial Computing Lab Website",
   summary:

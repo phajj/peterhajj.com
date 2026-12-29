@@ -2,13 +2,14 @@ import type { Project } from "../project";
 
 const project: Project = {
   slug: "vampire-music-player",
-  order: 3,
+  order: 4,
   title: "VAMPIRE Music Player",
   summary:
     "A voice-controlled music player in Java. Say your custom wake word, ask for a song, and the server sends and plays it you.",
   team: "Team of three",
-  context: "Final project for Object Oriented Design",
+  context: "Object Oriented Design Final Project",
   art: "vampire-music-player.webp",
+  bannerArt: "vampire-logo.svg",
   problem: [
     "VAMPIRE (AKA Voice Activated Music Player Interface (Really Epic)) is for those who want to play music they own by voice, without a cloud service or a subscription.",
     "You run the server on your own network and fill it with your own MP3s. Each person makes an account and picks a wake word. After saying it, they can play a song by name, pause, resume or stop.",
@@ -21,11 +22,16 @@ const project: Project = {
     width: 498,
     height: 206,
   },
+  partsTitle: "My role and contributions", // Peter was also the project manager
   parts: [
-    "Wrote the microphone listener, which turns speech into text and decides when a command starts and ends.",
-    "Wrote the wake word detection.",
-    "Set up the Maven build, so the project builds without installing Maven.",
-    "Drew most of the UML diagrams.",
+    "<strong>Project manager.</strong> Planned the project, split the work into issues and assigned them across the three of us.",
+    "<strong>Project structure.</strong> Laid out the client, the server and the code they share, so we could each start on our own part.",
+    "<strong>Microphone listener.</strong> Wrote the background thread that listens to the microphone and turns speech into text with Vosk.",
+    "<strong>Wake word.</strong> Wrote the detector that checks what was said for the user's wake word and starts recording a command.",
+    "<strong>End of a command.</strong> Made the listener stop after three seconds of silence, and keep any words said right after the wake word.",
+    "<strong>Build.</strong> Set up Maven with its wrapper, so the project builds without installing Maven.",
+    "<strong>UML diagrams.</strong> Drew most of them, including the use cases, the login and the wake word detection.",
+    "<strong>Documentation.</strong> Wrote the user manual and the setup instructions.",
   ],
   decisions: [
     {

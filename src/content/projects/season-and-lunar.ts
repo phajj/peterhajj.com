@@ -55,12 +55,12 @@ ${step("Share of the ground under snow", math(frac(row(num(36), op("−"), words
 
 const project: Project = {
   slug: "season-and-lunar",
-  order: 4,
+  order: 1,
   title: "Season and Lunar Simulation",
   summary:
     "A 3D campsite where the sun, moon, weather and seasons follow a real calendar. Rest by the fire to skip to any date.",
   team: "Team of three",
-  context: "Final project for Computer Graphics",
+  context: "Computer Graphics Final Project",
   art: "season-and-lunar.webp",
   problem: [
     "Season and Lunar Simulation is a 3D scene about the passage of time, and it runs in a web browser. You start at a forest campsite at today's date and time, and a full day passes in under two and a half minutes. The sun follows its path over Boston, the moon's phase matches the real moon, and the trees change color and drop their leaves with the seasons.",
