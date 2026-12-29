@@ -1,28 +1,119 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {{> head }}
+    <title>{{name}} | Computer Science student and lab manager</title>
     <meta
       name="description"
-      content="Peter Hajj is a Computer Science student at Merrimack College, graduating December 2027."
+      content="Peter Hajj is a senior Computer Science student at Merrimack College, graduating December 2027, interested in infrastructure, network engineering, DevOps and InfoSec."
     />
-    <title>Peter Hajj</title>
-    <link rel="stylesheet" href="/style.css" />
+    <meta property="og:title" content="{{name}}" />
+    <meta
+      property="og:description"
+      content="Senior Computer Science student at Merrimack College, graduating December 2027. Projects, experience and contact details."
+    />
+    <meta property="og:url" content="{{siteUrl}}/" />
+    <link rel="canonical" href="{{siteUrl}}/" />
   </head>
   <body>
-    <!-- Placeholder home page. The real content and design come in later issues. -->
-    <main>
-      <h1>Peter Hajj</h1>
-      <p>
-        Peter Hajj is a Computer Science student at Merrimack College,
-        graduating December 2027.
-      </p>
-      <p>
-        My portfolio is on its way. Until then, find me on
-        <a href="https://github.com/phajj">GitHub</a> or
-        <a href="https://www.linkedin.com/in/hajjpeter/">LinkedIn</a>.
-      </p>
+    {{> header }}
+    <main id="main" tabindex="-1">
+      <section class="intro">
+        <h1>I'm Peter Hajj. I manage two campus tech labs and build software.</h1>
+        <p class="lead">
+          I'm a senior Computer Science student at Merrimack College, graduating in December 2027, with minors in
+          Mathematics and Digital Media Creation.
+        </p>
+        <dl class="facts">
+          <div>
+            <dt>Looking for</dt>
+            <dd>A summer 2027 internship, and a full-time job after graduation</dd>
+          </div>
+          <div>
+            <dt>Most interested in</dt>
+            <dd>Infrastructure, network engineering, DevOps and InfoSec</dd>
+          </div>
+          <div>
+            <dt>Also interested in</dt>
+            <dd>
+              Cloud engineering, systems administration, site reliability, software engineering, data engineering and
+              spatial computing (AR/VR)
+            </dd>
+          </div>
+        </dl>
+        <ul class="link-list">
+          {{contactLinks}}
+        </ul>
+      </section>
+
+      <section id="projects" tabindex="-1">
+        <h2>Projects</h2>
+        <ul class="cards">
+          {{projects}}
+        </ul>
+      </section>
+
+      <section id="experience" tabindex="-1">
+        <h2>Experience and leadership</h2>
+        <ul class="roles">
+          <li>
+            <h3>Lab Manager</h3>
+            <p class="meta">Emergent Technologies and Spatial Computing labs, Merrimack College</p>
+            <p>
+              I maintain the labs' computers and VR/AR equipment. I also built the
+              <a href="/projects/spatial-computing-lab/">Spatial Computing Lab's website</a>.
+            </p>
+          </li>
+          <li>
+            <h3>DevOps Engineer Intern</h3>
+            <p class="meta">oneITz, summer 2026</p>
+          </li>
+          <li>
+            <h3>iTEC Peer Mentor</h3>
+            <p class="meta">Merrimack College</p>
+            <p>I tutor and support underclass Computer Science students, and work as a teaching assistant.</p>
+          </li>
+          <li>
+            <h3>President</h3>
+            <p class="meta">Merrimack Computer Club</p>
+            <p>I lead workshops, including on Git and GitHub, and coordinate the club's events and activities.</p>
+          </li>
+          <li>
+            <h3>IT Help Desk Technician</h3>
+            <p class="meta">Merrimack College, previous role</p>
+          </li>
+        </ul>
+      </section>
+
+      <section id="skills" tabindex="-1">
+        <h2>Skills and coursework</h2>
+        <dl class="facts">
+          <div>
+            <dt>Languages</dt>
+            <dd>Java, JavaScript, TypeScript, Python, SQL</dd>
+          </div>
+          <div>
+            <dt>Infrastructure and tools</dt>
+            <dd>Linux, Docker, Azure Container Apps, Git and GitHub</dd>
+          </div>
+          <div>
+            <dt>Web and 3D</dt>
+            <dd>Node.js, Next.js, Three.js, A-Frame</dd>
+          </div>
+          <div>
+            <dt>Selected courses</dt>
+            <dd>
+              Data Structures, Analysis of Algorithms, Object Oriented Design, Cryptography, Computer Graphics,
+              Modeling and Simulation
+            </dd>
+          </div>
+          <div>
+            <dt>Planned for spring 2027</dt>
+            <dd>Network Security, Databases</dd>
+          </div>
+        </dl>
+      </section>
     </main>
+    {{> footer }}
   </body>
 </html>
