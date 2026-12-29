@@ -143,11 +143,13 @@ export function renderSkill({ name, logo, isDark }: Skill): string {
   return `<li><img${className} src="/images/logos/${logo}.svg" alt="" width="48" height="48" loading="lazy" />${name}</li>`;
 }
 
-/** One picture with its caption. */
+/** One picture with its caption. An animation is swapped for its still when the visitor prefers reduced motion. */
 function renderImage(image: ProjectImage): string {
   const alt = escapeAttribute(image.alt);
+  const picture = `<img src="/images/${image.file}" alt="${alt}" width="${image.width}" height="${image.height}" loading="lazy" />`;
+  const still = image.still && `<source srcset="/images/${image.still}" media="(prefers-reduced-motion: reduce)" />`;
   return `<figure>
-  <img src="/images/${image.file}" alt="${alt}" width="${image.width}" height="${image.height}" loading="lazy" />
+  ${still ? `<picture>${still}${picture}</picture>` : picture}
   <figcaption>${image.caption}</figcaption>
 </figure>`;
 }
@@ -188,21 +190,23 @@ function renderViewer(project: Project): string {
 export function renderProjectPage(template: string, project: Project, next: Project): string {
   const decisions = project.decisions.map(({ title, text }) => `<h3>${title}</h3>\n<p>${text}</p>`).join("\n");
   const images = (project.images ?? []).map(renderImage).join("\n");
+  const problemImage = project.problemImage ? renderImage(project.problemImage) : "";
 
   const values: Record<string, string> = {
     slug: project.slug,
     title: project.title,
     summary: project.summary,
     description: escapeAttribute(project.summary),
-    team: project.team,
+    team: project.context ? `${project.team} · ${project.context}` : project.team,
     placeholderNote: renderPlaceholderNote(project.isPlaceholder, "All of the text on this page is placeholder text"),
     viewer: renderViewer(project),
     links: renderLinks([{ label: "Code on GitHub", url: project.repo }, ...(project.links ?? [])]),
     stack: wrapEach("li", project.stack),
-    problem: renderSection("The problem", wrapEach("p", project.problem)),
-    parts: renderSection("What I did", `<ul>\n${wrapEach("li", project.parts)}\n</ul>`),
-    decisions: renderSection("Decisions worth explaining", decisions),
+    overview: renderSection("Overview", `${wrapEach("p", project.problem)}\n${problemImage}`),
+    parts: renderSection(project.partsTitle ?? "My contributions", `<ul>\n${wrapEach("li", project.parts)}\n</ul>`),
+    decisions: renderSection("Design Decisions", decisions),
     result: renderSection("What we found", wrapEach("p", project.result ?? [])),
+    future: renderSection("Where it could go next", wrapEach("p", project.future ?? [])),
     images: images && `<section class="gallery" aria-label="Pictures">\n${images}\n</section>`,
     nextSlug: next.slug,
     nextTitle: next.title,

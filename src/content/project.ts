@@ -5,6 +5,7 @@ export interface ProjectImage {
   caption: string;
   width: number;
   height: number;
+  still?: string; // For animations: a picture in src/images for people who prefer reduced motion
 }
 
 /** One technical decision: what was done and why. */
@@ -37,11 +38,15 @@ export interface Project {
   title: string;
   summary: string; // One or two plain sentences for the home page and search results
   team: string;
+  context?: string; // What the project was for, such as a course. Shown at the top of the project page
   art: string; // Drawing in src/images, shown on the home page and at the top of the project page
-  problem: string[];
+  problem: string[]; // The overview at the top of the project page
+  problemImage?: ProjectImage; // Shown below the overview
+  partsTitle?: string; // Heading above the parts, "My contributions" by default
   parts: string[]; // What Peter did
   decisions: Decision[];
   result?: string[];
+  future?: string[]; // Ideas for later
   stack: string[];
   repo: string;
   links?: { label: string; url: string }[];

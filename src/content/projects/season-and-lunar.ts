@@ -8,11 +8,13 @@ const project: Project = {
   summary:
     "A 3D campsite where the sun, moon, weather and seasons follow a real calendar. Rest by the fire to skip to any date.",
   team: "Team of three",
+  context: "Final project for Computer Graphics",
   art: "season-and-lunar.webp",
   problem: [
-    "For our Computer Graphics final project, we built a scene around the passage of time. You start at a forest campsite at today's date and time, and one real second is ten minutes in the scene.",
+    "We built a scene around the passage of time. You start at a forest campsite at today's date and time, and one real second is ten minutes in the scene.",
     "Days get longer toward summer, the moon goes through its phases, and the trees and weather change with the season.",
   ],
+  partsTitle: "My role and contributions", // Peter was also the project manager
   parts: [
     "Managed the project.",
     "Built the calendar that the scene follows, with real month lengths and leap years.",

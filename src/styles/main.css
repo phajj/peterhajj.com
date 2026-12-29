@@ -948,6 +948,15 @@ h1 + .lead {
   margin-top: 3rem;
 }
 
+/* The overview sits between the header and the viewer */
+.project-overview {
+  margin-bottom: 3rem;
+}
+
+.project-overview section {
+  margin-top: 0;
+}
+
 .project-body h2 + * {
   margin-top: 1rem;
 }
@@ -969,13 +978,17 @@ h1 + .lead {
   margin-top: 0.4rem;
 }
 
+.project-body p + figure {
+  margin-top: 1.5rem;
+}
+
+.project-body figure img {
+  border-radius: 6px;
+}
+
 .gallery {
   display: grid;
   gap: 1.5rem;
-}
-
-.gallery img {
-  border-radius: 6px;
 }
 
 figcaption {

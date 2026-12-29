@@ -1,7 +1,7 @@
 import { find, type ViewerParts } from "../viewer.ts";
 import { followCommand, WAKE_WORD, type Step } from "./command.ts";
 
-const COMMANDS = ["play night drive", "pause", "play something else"];
+const COMMANDS = ["play never gonna give you up", "pause", "play something else"];
 
 const CONTROLS = `
 <fieldset class="choices">
@@ -73,7 +73,7 @@ export class VoicePath {
       if (position === index) button.setAttribute("aria-current", "step");
       else button.removeAttribute("aria-current");
     });
-    this.detail.innerHTML = `<p class="path-place">${step.place} · ${step.isMine ? "my part" : "teammates' part"}</p>
+    this.detail.innerHTML = `<p class="path-place">${step.place}</p>
       <p class="path-data">${step.data}</p>
       <p>${step.text}</p>`;
     this.backButton.disabled = index === 0;
