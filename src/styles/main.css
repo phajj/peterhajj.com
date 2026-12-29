@@ -17,7 +17,6 @@
   --blue: #5ea2ff;
   --accent: #f6a560;
   --stage: #1f2344;
-  --moon: #ccd5fa;
   --wide: 68rem;
   --reading: 40rem; /* Keeps lines short enough to read comfortably */
   --gap: clamp(1.25rem, 4vw, 2.5rem);
@@ -43,6 +42,8 @@ html {
 
 body {
   margin: 0;
+  min-height: 100vh;
+  min-height: 100svh;
   background: var(--page);
   color: var(--text);
   font: 400 1.0625rem/1.6 "Atkinson Hyperlegible Next", system-ui, sans-serif;
@@ -139,7 +140,7 @@ code {
 
 .site-header-row,
 main,
-.site-footer {
+.site-footer-row {
   max-width: var(--wide);
   margin-inline: auto;
   padding-inline: var(--gap);
@@ -197,21 +198,25 @@ main,
   text-underline-offset: 0.4em;
 }
 
+/* The contact bar at the end of every page */
 .site-footer {
-  margin-top: clamp(4rem, 10vw, 7rem);
-  padding-block: 2.5rem 4rem;
-}
-
-.site-footer::before {
-  content: "";
-  display: block;
-  margin-bottom: 2.5rem;
+  position: sticky;
+  top: 100vh; /* Keeps it at the bottom of the screen on pages too short to scroll */
+  margin-top: 4rem;
   border-top: 1px solid var(--line);
 }
 
+.site-footer-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 1rem;
+  min-height: 4rem;
+}
+
 .site-footer p {
-  max-width: var(--reading);
-  margin-block: 0.75rem;
+  color: var(--muted);
 }
 
 .link-list a {
@@ -615,6 +620,17 @@ h1 + .lead {
   margin-top: 1.5rem;
 }
 
+/* Stays at the bottom of the screen while the timeline scrolls by, then rests below it */
+.jump-button {
+  position: sticky;
+  bottom: 1.25rem;
+  z-index: 1;
+  display: block;
+  width: fit-content;
+  margin: 2rem 0 0 auto; /* On the right, clear of the timeline's line */
+  background: var(--page); /* Hides the text scrolling behind it */
+}
+
 /* Timeline: the line runs down the middle, and the roles take turns on each side of it */
 .timeline-area {
   --line-x: 50%;
@@ -764,7 +780,7 @@ h1 + .lead {
   color: var(--accent);
 }
 
-/* The path behind the sun, in the colors of its sunset */
+/* The path behind the sun */
 .timeline-trail {
   position: absolute;
   top: var(--line-top);
@@ -773,11 +789,11 @@ h1 + .lead {
   height: var(--line-length);
   margin-left: -2px;
   border-radius: 2px;
-  background: linear-gradient(#f2b838, #f28c38 25%, #d8432f 50%, #c0607e 72%, #6f7fc0);
+  background: var(--accent);
   clip-path: inset(0 0 calc(100% - var(--travelled, 0) * 100%) 0);
 }
 
-/* A sun at the top of the timeline that turns into a moon by the end */
+/* A sun that follows the scrolling down the line */
 .timeline-sun,
 .timeline-year {
   position: absolute;
@@ -787,31 +803,14 @@ h1 + .lead {
 }
 
 .timeline-sun {
-  --to-sunset: clamp(0, var(--travelled, 0) * 2, 1); /* First half of the way */
-  --to-night: clamp(0, var(--travelled, 0) * 2 - 1, 1); /* Second half */
-  --sunset: color-mix(in oklab, #e0503a calc(var(--to-sunset) * 100%), #ffb52e);
-  --sky-color: color-mix(in oklab, var(--moon) calc(var(--to-night) * 100%), var(--sunset));
   width: 1.9rem;
   height: 1.9rem;
   margin: -0.95rem 0 0 -0.95rem;
   border-radius: 50%;
-  background: var(--sky-color);
+  background: var(--accent);
   box-shadow:
-    0 0 0 0.35rem color-mix(in srgb, var(--sky-color) 35%, transparent),
-    0 0 2.5rem 0.9rem color-mix(in srgb, var(--sky-color) 55%, transparent);
-}
-
-/* The night side slides in from the left, which leaves a crescent */
-.timeline-sun::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  background: radial-gradient(
-    circle 0.95rem at calc(-60% + var(--to-night) * 80%) 45%,
-    color-mix(in srgb, var(--moon) 22%, var(--page)) 97%,
-    transparent
-  );
+    0 0 0 0.35rem color-mix(in srgb, var(--accent) 35%, transparent),
+    0 0 2.5rem 0.9rem color-mix(in srgb, var(--accent) 55%, transparent);
 }
 
 /* The year rides just below the sun */
@@ -1517,6 +1516,15 @@ tbody th {
 }
 
 @media (max-width: 40rem) {
+  .site-footer {
+    font-size: 0.9rem; /* Keeps the bar on one line */
+  }
+
+  .site-footer .link-list,
+  .site-footer-row {
+    column-gap: 0.75rem;
+  }
+
   .hero-buttons {
     gap: 0.75rem;
   }

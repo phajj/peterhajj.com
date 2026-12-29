@@ -50,7 +50,7 @@ Only facts that appear on the public site belong here.
 
 ## Design
 
-- The home page opens with a full-screen interactive network, then About, Experience, Projects and Contact. Its layout is inspired by benscott.dev, with our own code and artwork.
+- The home page opens with a full-screen interactive network, then About, Experience and Projects. Every page ends with a bar that has the contact links and copyright. Its layout is inspired by benscott.dev, with our own code and artwork.
 - The site is dark only. Blue is the main color and orange the accent.
 - Each project page has its own interactive viewer, except Hard Drive Reliability Analysis, which shows its poster.
 - Pages must load and read fine without JavaScript, WebGL or the viewer.

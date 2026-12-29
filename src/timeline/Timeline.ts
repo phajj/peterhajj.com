@@ -10,7 +10,7 @@ const REVEAL_MARGIN = "100000px 0px -12% 0px";
 
 /**
  * Turns the list of roles into a trip back in time.
- * A sun follows the scrolling down the line and becomes a moon, while a counter shows the year.
+ * A sun follows the scrolling down the line, while a counter shows the year.
  * @author Peter Hajj
  */
 export class Timeline {

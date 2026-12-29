@@ -133,6 +133,7 @@ function fillPlaceholders(
     contactLinks: renderContactLinks(settings),
     contactButtons: renderContactButtons(settings),
     name: settings.name,
+    year: String(new Date().getFullYear()), // Moves on with the first build of a new year
     siteUrl: settings.siteUrl,
   };
 
