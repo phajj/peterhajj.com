@@ -1,4 +1,4 @@
-import { brackets, chiSquared, frac, hat, id, math, minus, num, op, row, sub, sum } from "../math";
+import { brackets, chiSquared, frac, hat, id, math, minus, num, op, row, step, sub, sum } from "../math";
 import type { Project } from "../project";
 
 // Symbols shared by the equations
@@ -15,9 +15,6 @@ const estimate = (rate: string, years: string, failures: string) =>
     frac(row(id("d"), id("ℓ")), row(id("d"), rate)), op("="), minus, years, op("+"), frac(failures, rate), op("="), zero,
     op("⇒"), rate === r ? hat(r) : sub(hat(r), j), op("="), frac(failures, years),
   );
-
-/** One labeled equation. */
-const step = (label: string, equation: string) => `<div><dt>${label}</dt><dd>${equation}</dd></div>`;
 
 const [rj, Ej, Fj] = [sub(r, j), sub(E, j), sub(F, j)];
 

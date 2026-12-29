@@ -1033,6 +1033,12 @@ h1 + .lead {
   gap: 1.5rem clamp(2rem, 5vw, 4rem);
 }
 
+/* Without a picture beside it, the overview has room for larger text */
+.overview > .columns {
+  grid-auto-flow: row; /* Paragraphs stay under each other at every width */
+  font-size: 1.25rem;
+}
+
 /* A picture in place of the overview, such as a poster */
 .large-picture figure {
   max-width: 84rem;
@@ -1183,6 +1189,12 @@ figcaption {
     flex: var(--shape) 1 0;
     min-width: 0;
   }
+
+  /* Three or more pictures go in rows of three */
+  .gallery:has(figure:nth-child(3)) {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
 
 @media (min-width: 68rem) {
@@ -1309,16 +1321,6 @@ figcaption {
 }
 
 @media (min-width: 54rem) {
-  /* The two sliders share a row, right under the sky */
-  [data-viewer="live-sky"] .viewer-panel {
-    grid-template-columns: 1fr 1fr;
-    column-gap: clamp(2rem, 5vw, 4rem);
-  }
-
-  [data-viewer="live-sky"] .viewer-panel > :not(.control) {
-    grid-column: 1 / -1;
-  }
-
   /* The 360 view and its flat picture sit side by side, equally tall */
   [data-viewer="photo-sphere"].is-live {
     display: grid;
@@ -1344,18 +1346,6 @@ figcaption {
   [data-viewer="photo-sphere"] .viewer-panel {
     align-content: space-between;
   }
-}
-
-.control {
-  display: grid;
-  width: 100%;
-}
-
-input[type="range"] {
-  width: 100%;
-  height: 2rem;
-  margin: 0;
-  accent-color: var(--accent);
 }
 
 input[type="radio"] {

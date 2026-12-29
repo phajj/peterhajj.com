@@ -5,7 +5,6 @@ const LOAD_DISTANCE = "300px"; // Start loading shortly before the viewer scroll
 
 /** Each viewer is its own download, so a page only loads the one it shows. */
 const VIEWERS: Record<ViewerName, () => Promise<ViewerModule>> = {
-  "live-sky": () => import("./live-sky/index.ts"),
   "photo-sphere": () => import("./photo-sphere/index.ts"),
   "voice-path": () => import("./voice-path/index.ts"),
 };

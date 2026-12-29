@@ -15,7 +15,7 @@ export interface Decision {
 }
 
 /** The interactive viewers in src/viewers. */
-export type ViewerName = "live-sky" | "photo-sphere" | "voice-path";
+export type ViewerName = "photo-sphere" | "voice-path";
 
 /** An interactive piece at the top of a project page. */
 export interface ProjectViewer {

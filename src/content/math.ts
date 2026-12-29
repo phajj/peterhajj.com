@@ -37,3 +37,6 @@ export const chiSquared = (level: string, value: string) =>
 
 /** A finished equation. */
 export const math = (...parts: string[]) => `<math display="block">${row(...parts)}</math>`;
+
+/** One labeled equation in a list. */
+export const step = (label: string, equation: string) => `<div><dt>${label}</dt><dd>${equation}</dd></div>`;
