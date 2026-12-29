@@ -924,66 +924,201 @@ h1 + .lead {
   }
 }
 
-/* Project pages */
+/* Project pages: headings on the left, with content that fills the row from edge to edge */
 
-.project-header {
-  padding-block: clamp(1.5rem, 5vw, 3.5rem) 2rem;
+.project-page {
+  --wide: 120rem; /* The menu, banner, content and footer all share these edges */
 }
 
-.project-header .link-list {
-  margin-top: 1rem;
+/* The banner needs the full width, so the parts below it set their own edges */
+.project-page main {
+  max-width: none;
+  padding-inline: 0;
+}
+
+.project,
+.next-project {
+  max-width: var(--wide);
+  margin-inline: auto;
+  padding-inline: var(--gap);
+}
+
+/* The banner spans the window, with the project's drawing fading in behind the text */
+.project-banner {
+  position: relative;
+  display: grid;
+  align-items: center;
+  min-height: clamp(12rem, 17vw, 16rem);
+  overflow: hidden;
+  border-bottom: 1px solid var(--line);
+  background: var(--panel);
+}
+
+.project-banner-art {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 44%; /* Starts where the text ends */
+  height: 100%;
+  object-fit: cover;
+  mask-image: linear-gradient(to right, transparent, #000 45%);
+}
+
+.project-banner-text {
+  position: relative; /* Stays above the drawing */
+  width: 100%;
+  max-width: var(--wide);
+  margin-inline: auto;
+  padding: 1.5rem var(--gap);
+}
+
+.project-banner-text > * {
+  max-width: min(48rem, 52vw);
+}
+
+.project-banner h1 {
+  font-size: clamp(1.9rem, 1.2rem + 2.2vw, 3rem);
+}
+
+.project-banner h1 + .lead {
+  margin-top: 0.6rem;
+}
+
+.project-links {
+  margin-top: 1.5rem;
+}
+
+.project > section {
+  margin-top: clamp(3.5rem, 7vw, 5.5rem);
+}
+
+.project > .project-links + section {
+  margin-top: 1.5rem;
+}
+
+.project h2 + * {
+  margin-top: 1.5rem;
+}
+
+.project p + p {
+  margin-top: 0.75rem;
 }
 
 .project-art {
   width: 100%;
-  max-width: var(--reading);
+  max-width: 56rem;
+  margin-inline: auto;
   border-radius: 6px;
 }
 
-.project-body {
-  max-width: var(--reading);
+.project figure img {
+  width: 100%;
+  border-radius: 6px;
 }
 
-.project-body section {
-  margin-top: 3rem;
+.columns {
+  display: grid;
+  gap: 1rem clamp(2rem, 5vw, 4rem);
 }
 
-/* The overview sits between the header and the viewer */
-.project-overview {
-  margin-bottom: 3rem;
+.project .columns p {
+  margin-block: 0; /* Columns start at the same height */
 }
 
-.project-overview section {
-  margin-top: 0;
+.columns p:only-child {
+  max-width: 48rem;
 }
 
-.project-body h2 + * {
-  margin-top: 1rem;
+.beside-image {
+  display: grid;
+  align-items: start;
+  gap: 1.5rem clamp(2rem, 5vw, 4rem);
 }
 
-.project-body h3 {
-  margin-top: 1.75rem;
+/* A picture in place of the overview, such as a poster */
+.large-picture figure {
+  max-width: 84rem;
+  margin-inline: auto;
 }
 
-.project-body p + p,
-.project-body h3 + p {
+.parts {
+  display: grid;
+  gap: 1.5rem clamp(1.25rem, 2.5vw, 2rem);
+  padding: 0;
+  list-style: none;
+}
+
+.parts li {
+  padding-top: 0.9rem;
+  border-top: 3px solid var(--accent);
+}
+
+.decisions {
+  display: grid;
+  gap: clamp(1rem, 2vw, 1.5rem);
+}
+
+.decisions > div {
+  padding: clamp(1.25rem, 2.5vw, 2rem);
+  border-radius: 6px;
+  background: var(--panel);
+}
+
+.decisions p {
   margin-top: 0.6rem;
 }
 
-.project-body section > ul:not(.stack) {
+.decisions-row {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.findings {
+  display: grid;
+  gap: 1rem clamp(2.5rem, 5vw, 4rem);
   padding-left: 1.25rem;
 }
 
-.project-body li + li {
-  margin-top: 0.4rem;
+.findings li::marker {
+  color: var(--accent);
 }
 
-.project-body p + figure {
-  margin-top: 1.5rem;
+/* The math behind a project, told in numbered panels */
+.model {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr); /* Long equations can't widen the page */
+  gap: clamp(1rem, 2vw, 1.5rem);
 }
 
-.project-body figure img {
+.model > div {
+  padding: clamp(1.25rem, 2.5vw, 2rem);
   border-radius: 6px;
+  background: var(--panel);
+}
+
+.model p {
+  max-width: 48rem;
+  margin-top: 0.6rem;
+}
+
+.model dl {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem clamp(2rem, 4vw, 4rem);
+  margin-block: 1.25rem;
+}
+
+.model dt {
+  color: var(--accent);
+}
+
+.model dd {
+  overflow-x: auto; /* Long equations scroll on narrow screens */
+  padding-block: 0.4rem;
+}
+
+.model math {
+  width: fit-content; /* Starts at the left instead of the center */
+  font-size: 1.3em;
 }
 
 .gallery {
@@ -996,19 +1131,103 @@ figcaption {
   color: var(--muted);
 }
 
-.project-body .stack {
+.project .stack {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.25rem 1.25rem;
+  gap: 0.6rem;
 }
 
-.project-body .stack li {
-  margin: 0;
+.project .stack li {
+  padding: 0.3rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
 }
 
 .next-project {
   margin-top: 4rem;
   font-size: 1.25rem;
+}
+
+@media (min-width: 40rem) {
+  .parts {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (min-width: 54rem) {
+  .columns {
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
+  }
+
+  .beside-image {
+    grid-template-columns: minmax(0, 40rem) minmax(0, 32rem); /* Short lines, with the picture close by */
+  }
+
+  .decisions,
+  .findings,
+  .model,
+  .model .is-wide dl {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .model .is-wide {
+    grid-column: 1 / -1;
+  }
+
+  /* Wider pictures get more of the row, so they all end up equally tall */
+  .gallery {
+    display: flex;
+  }
+
+  .gallery figure {
+    flex: var(--shape) 1 0;
+    min-width: 0;
+  }
+}
+
+@media (min-width: 68rem) {
+  .parts {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .decisions {
+    grid-template-columns: repeat(var(--per-row), 1fr);
+  }
+
+  /* The cards stretch to the picture's height */
+  .decisions-row {
+    grid-template-columns: minmax(0, 1fr) 25rem;
+  }
+
+  .decisions-row .decisions {
+    font-size: clamp(1.15rem, 0.4rem + 0.9vw, 1.5rem); /* Grows with the cards, to fill them */
+  }
+}
+
+@media (min-width: 80rem) {
+  .model .is-wide dl {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr) minmax(0, 1fr); /* The longest equation is in the middle */
+  }
+}
+
+@media (max-width: 40rem) {
+  .model math {
+    font-size: 0.95em; /* The longest equation fits without scrolling */
+  }
+}
+
+/* Too narrow for the banner's text and drawing side by side, so the drawing is dimmed behind the text */
+@media (max-width: 68rem) {
+  .project-banner-art {
+    width: 100%;
+    opacity: 0.15;
+    mask-image: none;
+  }
+
+  .project-banner-text > * {
+    max-width: 38rem;
+  }
 }
 
 /* Too narrow for two columns */
@@ -1037,8 +1256,12 @@ figcaption {
 
 .viewer > p,
 .viewer-text {
-  max-width: var(--reading);
+  max-width: 48rem;
   margin-top: 0.75rem;
+}
+
+.viewer > .viewer-text {
+  margin-top: 1.5rem;
 }
 
 .viewer-stage {
@@ -1047,6 +1270,8 @@ figcaption {
 
 .is-live .viewer-stage:not(.path-stage) {
   aspect-ratio: 2 / 1;
+  width: 100%;
+  max-height: 75vh; /* Fits on the screen with its controls */
   overflow: hidden;
   border-radius: 6px;
   background: var(--stage);
@@ -1074,9 +1299,52 @@ figcaption {
 .viewer-panel:not([hidden]) {
   display: grid;
   gap: 1rem;
-  justify-items: start;
-  max-width: var(--reading);
-  margin-top: 1.25rem;
+  justify-items: center;
+  margin-top: 1.5rem;
+  text-align: center;
+}
+
+.viewer-panel .choices,
+.viewer-panel .button-row {
+  justify-content: center;
+}
+
+@media (min-width: 54rem) {
+  /* The two sliders share a row, right under the sky */
+  [data-viewer="live-sky"] .viewer-panel {
+    grid-template-columns: 1fr 1fr;
+    column-gap: clamp(2rem, 5vw, 4rem);
+  }
+
+  [data-viewer="live-sky"] .viewer-panel > :not(.control) {
+    grid-column: 1 / -1;
+  }
+
+  /* The 360 view and its flat picture sit side by side, equally tall */
+  [data-viewer="photo-sphere"].is-live {
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+    column-gap: 1.5rem;
+  }
+
+  [data-viewer="photo-sphere"].is-live > :not(.viewer-stage, .viewer-panel) {
+    grid-column: 1 / -1;
+    width: 100%;
+  }
+
+  [data-viewer="photo-sphere"].is-live .viewer-stage {
+    position: relative;
+    aspect-ratio: auto;
+  }
+
+  [data-viewer="photo-sphere"].is-live .viewer-stage canvas {
+    position: absolute;
+    inset: 0;
+  }
+
+  [data-viewer="photo-sphere"] .viewer-panel {
+    align-content: space-between;
+  }
 }
 
 .control {
@@ -1144,39 +1412,6 @@ button:disabled {
 
 .viewer-readout {
   width: 100%;
-}
-
-.rate {
-  display: grid;
-  grid-template-columns: 5.5rem 1fr 7.5rem;
-  gap: 0.75rem;
-  align-items: center;
-  margin-top: 0.5rem;
-  font-variant-numeric: tabular-nums;
-}
-
-.rate-bar {
-  position: relative;
-  height: 1.1rem;
-  border-radius: 3px;
-  background: var(--line);
-}
-
-.rate-fill,
-.rate-range {
-  position: absolute;
-  inset-block: 0;
-}
-
-.rate-fill {
-  left: 0;
-  border-radius: 3px;
-  background: var(--accent);
-}
-
-.rate-range {
-  inset-block: calc(50% - 1.5px);
-  background: var(--text);
 }
 
 .flat-map {
@@ -1310,10 +1545,5 @@ tbody th {
 
   .path-stage {
     grid-template-columns: minmax(0, 1fr);
-  }
-
-  .rate {
-    grid-template-columns: 5.25rem 1fr 7rem;
-    gap: 0.5rem;
   }
 }

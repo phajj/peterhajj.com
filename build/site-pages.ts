@@ -13,7 +13,7 @@ const GENERATED = join(SOURCE, "projects"); // Written by this file and ignored 
 
 /** Fields that every project file must fill in. */
 const REQUIRED_FIELDS = [
-  "slug", "order", "title", "summary", "team", "art", "problem", "parts", "decisions", "stack", "repo",
+  "slug", "order", "title", "summary", "team", "art", "decisions", "stack", "repo",
 ] as const;
 
 /**
@@ -39,7 +39,7 @@ function checkProject(project: Project, file: string): void {
   }
 
   // Every drawing and picture has to exist
-  const pictures = [...(project.images ?? []), ...(project.problemImage ? [project.problemImage] : [])];
+  const pictures = [...(project.images ?? []), project.problemImage ?? [], project.decisionsImage ?? []].flat();
   const stills = pictures.flatMap((picture) => picture.still ?? []);
   const images = [project.art, ...pictures.map((picture) => picture.file), ...stills];
   for (const image of images) {

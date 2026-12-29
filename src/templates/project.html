@@ -9,26 +9,28 @@
     <meta property="og:url" content="{{siteUrl}}/projects/{{project.slug}}/" />
     <link rel="canonical" href="{{siteUrl}}/projects/{{project.slug}}/" />
   </head>
-  <body>
+  <body class="project-page">
     <a class="skip-link" href="#main">Skip to content</a>
     {{> header }}
     <main id="main" tabindex="-1">
-      <article class="project">
-        <header class="project-header">
-          <p class="meta">{{project.team}}</p>
-          <h1>{{project.title}}</h1>
-          {{project.placeholderNote}}
-          <p class="lead">{{project.summary}}</p>
-          <ul class="link-list">
+      <article>
+        <header class="project-banner">
+          <img class="project-banner-art" src="/images/{{project.art}}" alt="" width="640" height="400" />
+          <div class="project-banner-text">
+            <p class="meta">{{project.team}}</p>
+            <h1>{{project.title}}</h1>
+            {{project.placeholderNote}}
+            <p class="lead">{{project.summary}}</p>
+          </div>
+        </header>
+        <div class="project">
+          <ul class="link-list project-links">
             {{project.links}}
           </ul>
-        </header>
-        <div class="project-body project-overview">
           {{project.overview}}
-        </div>
-        {{project.viewer}}
-        <div class="project-body">
+          {{project.viewer}}
           {{project.parts}}
+          {{project.model}}
           {{project.decisions}}
           {{project.result}}
           {{project.images}}

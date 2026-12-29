@@ -20,7 +20,7 @@ Only facts that appear on the public site belong here.
 ## Featured projects
 
 - **[Spatial Computing Lab Website](https://github.com/phajj/spatial-computing-lab-website):** solo. Viewer: a 360 viewer.
-- **[Hard Drive Reliability Analysis](https://github.com/phajj/Hard-Drive-Reliability-Analysis):** team of two. Peter's parts: sampling, manufacturer comparison, failure-rate models, results site. Viewer: a spinning drive with an age slider, plus the poster and a link to the paper.
+- **[Hard Drive Reliability Analysis](https://github.com/phajj/Hard-Drive-Reliability-Analysis):** team of two. Peter's parts: sampling, manufacturer comparison, failure-rate models, results site. No viewer: the project poster and a results site screenshot, plus a link to the paper.
 - **[VAMPIRE Music Player](https://github.com/phajj/VAMPIRE-Music-Player):** team of three. Peter's parts: microphone listener, wake word detection, Maven build, most of the UML. Viewer: the path of a voice command.
 - **[Season and Lunar Simulation](https://github.com/phajj/Hajj-Higgins-Salamanca-CSC3210-FinalProject):** team of three. Peter's parts: project manager, calendar, sun and moon cycle, campfire time travel, pause menu. Viewer: a live sky.
 
@@ -52,7 +52,7 @@ Only facts that appear on the public site belong here.
 
 - The home page opens with a full-screen interactive network, then About, Projects, Experience and Contact. Its layout is inspired by benscott.dev, with our own code and artwork.
 - The site is dark only. Blue is the main color and orange the accent.
-- Each project page has its own interactive viewer.
+- Each project page has its own interactive viewer, except Hard Drive Reliability Analysis, which shows its poster.
 - Pages must load and read fine without JavaScript, WebGL or the viewer.
 - Every viewer has a still image and a text version, and loads only on its own page.
 - Support phones, keyboards, screen readers and reduced motion.

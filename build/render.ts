@@ -22,6 +22,9 @@ const wrapEach = (tag: string, items: string[]) => items.map((item) => `<${tag}>
 const renderPlaceholderNote = (isPlaceholder = false, note = "Placeholder text") =>
   isPlaceholder ? `<p class="placeholder-note">${note}</p>` : "";
 
+/** Paragraphs that sit side by side when there is room. */
+const renderColumns = (paragraphs: string[]) => `<div class="columns">\n${wrapEach("p", paragraphs)}\n</div>`;
+
 /** Turns a list of links into list items. */
 const renderLinks = (links: { label: string; url: string }[]) =>
   links.map(({ label, url }) => `<li><a href="${escapeAttribute(url)}">${label}</a></li>`).join("\n");
@@ -148,27 +151,47 @@ function renderImage(image: ProjectImage): string {
   const alt = escapeAttribute(image.alt);
   const picture = `<img src="/images/${image.file}" alt="${alt}" width="${image.width}" height="${image.height}" loading="lazy" />`;
   const still = image.still && `<source srcset="/images/${image.still}" media="(prefers-reduced-motion: reduce)" />`;
-  return `<figure>
+  // The shape lets pictures in a row share one height
+  return `<figure style="--shape: ${(image.width / image.height).toFixed(3)}">
   ${still ? `<picture>${still}${picture}</picture>` : picture}
-  <figcaption>${image.caption}</figcaption>
+  ${image.caption && `<figcaption>${image.caption}</figcaption>`}
 </figure>`;
 }
 
 /** A titled section, or nothing when there is no content for it. */
-function renderSection(title: string, content: string): string {
+function renderSection(title: string, content: string, className = ""): string {
   if (!content) return "";
-  return `<section>\n<h2>${title}</h2>\n${content}\n</section>`;
+  return `<section${className && ` class="${className}"`}>\n<h2>${title}</h2>\n${content}\n</section>`;
 }
 
 /**
- * The top of a project page: its viewer, or just its drawing.
+ * The overview, with its picture beside it. A picture without any text is shown large instead.
+ * @param project - The project to show
+ * @returns The section's HTML, or nothing when the project has neither
+ */
+function renderOverview({ problem, problemImage }: Project): string {
+  const image = problemImage ? renderImage(problemImage) : "";
+  if (!problem?.length) return image && `<section class="large-picture" aria-label="Overview">\n${image}\n</section>`;
+  if (!image) return renderSection("Overview", renderColumns(problem), "overview");
+  const text = `<div>\n${wrapEach("p", problem)}\n</div>`;
+  return renderSection("Overview", `<div class="beside-image">\n${text}\n${image}\n</div>`, "overview");
+}
+
+/** All of a project's pictures, or nothing when it has none. */
+function renderGallery(project: Project): string {
+  if (!project.images?.length) return "";
+  return `<section class="gallery" aria-label="Pictures">\n${project.images.map(renderImage).join("\n")}\n</section>`;
+}
+
+/**
+ * The top of a project page: its viewer, or its pictures, or just its drawing.
  * The drawing stays in place until the viewer has loaded, and for good if it can't.
  * @param project - The project to show
  * @returns The section's HTML
  */
 function renderViewer(project: Project): string {
   const art = `<img class="project-art" src="/images/${project.art}" alt="" width="640" height="400" />`;
-  if (!project.viewer) return art;
+  if (!project.viewer) return renderGallery(project) || (project.problemImage ? "" : art);
   const { name, title, intro, text } = project.viewer;
   return `<section class="viewer" data-viewer="${name}" aria-labelledby="viewer-title">
   <h2 id="viewer-title">${title}</h2>
@@ -188,26 +211,30 @@ function renderViewer(project: Project): string {
  * @returns The page's HTML, with the shared placeholders still in it
  */
 export function renderProjectPage(template: string, project: Project, next: Project): string {
-  const decisions = project.decisions.map(({ title, text }) => `<h3>${title}</h3>\n<p>${text}</p>`).join("\n");
-  const images = (project.images ?? []).map(renderImage).join("\n");
-  const problemImage = project.problemImage ? renderImage(project.problemImage) : "";
+  // Rows of three when that comes out even, or else rows of two
+  const perRow = project.decisions.length % 3 === 0 ? 3 : 2;
+  const cards = project.decisions.map(({ title, text }) => `<div>\n<h3>${title}</h3>\n<p>${text}</p>\n</div>`).join("\n");
+  const decisions = `<div class="decisions" style="--per-row: ${perRow}">\n${cards}\n</div>`;
+  const decisionsImage = project.decisionsImage && renderImage(project.decisionsImage);
 
   const values: Record<string, string> = {
     slug: project.slug,
     title: project.title,
     summary: project.summary,
+    art: project.art,
     description: escapeAttribute(project.summary),
     team: project.context ? `${project.team} · ${project.context}` : project.team,
     placeholderNote: renderPlaceholderNote(project.isPlaceholder, "All of the text on this page is placeholder text"),
     viewer: renderViewer(project),
     links: renderLinks([{ label: "Code on GitHub", url: project.repo }, ...(project.links ?? [])]),
     stack: wrapEach("li", project.stack),
-    overview: renderSection("Overview", `${wrapEach("p", project.problem)}\n${problemImage}`),
-    parts: renderSection(project.partsTitle ?? "My contributions", `<ul>\n${wrapEach("li", project.parts)}\n</ul>`),
-    decisions: renderSection("Design Decisions", decisions),
-    result: renderSection("What we found", wrapEach("p", project.result ?? [])),
-    future: renderSection("Where it could go next", wrapEach("p", project.future ?? [])),
-    images: images && `<section class="gallery" aria-label="Pictures">\n${images}\n</section>`,
+    overview: renderOverview(project),
+    parts: renderSection(project.partsTitle ?? "My contributions", project.parts ? `<ul class="parts">\n${wrapEach("li", project.parts)}\n</ul>` : ""),
+    model: project.model ? renderSection(project.model.title, project.model.content) : "",
+    decisions: renderSection("Design Decisions", decisionsImage ? `<div class="decisions-row">\n${decisions}\n${decisionsImage}\n</div>` : decisions),
+    result: renderSection("Findings", project.result ? `<ul class="findings">\n${wrapEach("li", project.result)}\n</ul>` : ""),
+    future: renderSection("Where it could go next", project.future ? renderColumns(project.future) : ""),
+    images: project.viewer ? renderGallery(project) : "", // Already at the top when there is no viewer
     nextSlug: next.slug,
     nextTitle: next.title,
   };

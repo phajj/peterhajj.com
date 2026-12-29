@@ -14,6 +14,14 @@ const project: Project = {
     "We built a scene around the passage of time. You start at a forest campsite at today's date and time, and one real second is ten minutes in the scene.",
     "Days get longer toward summer, the moon goes through its phases, and the trees and weather change with the season.",
   ],
+  problemImage: {
+    file: "season-foliage.webp",
+    still: "season-foliage-still.webp",
+    alt: "The simulation's forest in each season: snow and bare trees, then green leaves, then red ones in fall.",
+    caption: "",
+    width: 1000,
+    height: 500,
+  },
   partsTitle: "My role and contributions", // Peter was also the project manager
   parts: [
     "Managed the project.",

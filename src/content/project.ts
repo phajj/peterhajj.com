@@ -15,7 +15,7 @@ export interface Decision {
 }
 
 /** The interactive viewers in src/viewers. */
-export type ViewerName = "live-sky" | "photo-sphere" | "spinning-drive" | "voice-path";
+export type ViewerName = "live-sky" | "photo-sphere" | "voice-path";
 
 /** An interactive piece at the top of a project page. */
 export interface ProjectViewer {
@@ -40,16 +40,18 @@ export interface Project {
   team: string;
   context?: string; // What the project was for, such as a course. Shown at the top of the project page
   art: string; // Drawing in src/images, shown on the home page and at the top of the project page
-  problem: string[]; // The overview at the top of the project page
-  problemImage?: ProjectImage; // Shown below the overview
+  problem?: string[]; // The overview at the top of the project page
+  problemImage?: ProjectImage; // Shown beside the overview, or large in its place when there is no overview
   partsTitle?: string; // Heading above the parts, "My contributions" by default
-  parts: string[]; // What Peter did
+  parts?: string[]; // What Peter did
+  model?: { title: string; content: string }; // The math behind the project, as HTML
   decisions: Decision[];
-  result?: string[];
+  decisionsImage?: ProjectImage; // Shown beside the decisions
+  result?: string[]; // The findings, one bullet each
   future?: string[]; // Ideas for later
   stack: string[];
   repo: string;
   links?: { label: string; url: string }[];
-  images?: ProjectImage[];
-  viewer?: ProjectViewer; // Without one, the page shows the drawing
+  images?: ProjectImage[]; // Without a viewer, these take its place near the top of the page
+  viewer?: ProjectViewer; // Without one, the page shows the images, or the drawing if there are none
 }
