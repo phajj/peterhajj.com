@@ -38,45 +38,44 @@
         <h2>About</h2>
         <div class="about">
           <div class="about-text">
-            <p class="lead">
-              I'm a senior Computer Science student at Merrimack College, graduating in December 2027, with minors in
-              Mathematics and Digital Media Creation.
-            </p>
-            <p>I manage two campus tech labs, lead the Merrimack Computer Club and build software.</p>
-            <ul class="link-list">
-              {{contactLinks}}
-            </ul>
+            <img
+              class="about-photo"
+              src="/images/peter-hajj.webp"
+              alt="Peter smiling in sunglasses and a backwards cap, sitting on a rock ledge beside a cliff, high above a forest."
+              width="808"
+              height="1069"
+              loading="lazy"
+            />
+            <div class="about-bio">
+              <h3>Bio</h3>
+              <p class="lead">
+                I'm a senior Computer Science student at Merrimack College, graduating in December 2027, with minors in
+                Mathematics and Digital Media Creation.
+              </p>
+              <p>
+                On campus, I manage the Spatial Computing and Emergent Technologies labs, looking after the computers and VR headsets.
+                I'm also president of the Merrimack Computer Club, where I host workshops on topics like Git, and
+                I tutor students in Computer Science, Cybersecurity, and Math.
+              </p>
+              <p>
+                In summer 2026, I interned as a DevOps Engineer at oneITz. I primarily worked on internal software development and deployment as well as remotely supporting clients in the IT Service Desk. Prior to that, I worked as a technician at Merrimack's IT Help Desk.
+              </p>
+              <p>
+                As a developer, I've worked on a variety of projects, from web apps in TypeScript and React, to TCP client-server
+                apps in Java, to 3D scenes and games in Three.js, to data analysis in Python and SQL. I've also
+                managed team projects, planning and tracking the work with project boards and issues.
+              </p>
+              <p>
+                I'm looking for a summer 2027 internship, and a full-time job after I graduate, in fields such as
+                infrastructure, networking, DevOps and InfoSec.
+              </p>
+            </div>
           </div>
-          <dl class="facts">
-            <div>
-              <dt>Looking for</dt>
-              <dd>A summer 2027 internship, and a full-time job after graduation</dd>
-            </div>
-            <div>
-              <dt>Interested in fields such as</dt>
-              <dd>Infrastructure, Networking, DevOps, and InfoSec</dd>
-            </div>
-          </dl>
-        </div>
-        <h3 class="skills-title" id="skills">Languages and Tools</h3>
-        <div class="skills">
-          <ul class="honeycomb" aria-label="Languages and tools">
-            {{skills}}
-          </ul>
-          <div>
-            <h4>Featured Coursework</h4>
-            <ul class="courses">
-              <li>Cryptography</li>
-              <li>Modeling and Simulation</li>
-              <li>Computer Graphics</li>
-              <li>Randomized Algorithms</li>
-              <li>Object Oriented Design</li>
-              <li>Programming Languages</li>
-              <li>Combinatorics and Graph Theory</li>
-              <li>Foundations of Data Science</li>
-              <li>Analysis of Algorithms</li>
+          <div class="about-skills">
+            <h3 id="skills">Languages and Tools</h3>
+            <ul class="honeycomb" aria-label="Languages and tools">
+              {{skills}}
             </ul>
-            <p><a href="https://github.com/phajj#relevant-courses">See my full coursework on GitHub</a></p>
           </div>
         </div>
       </section>

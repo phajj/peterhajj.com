@@ -17,7 +17,7 @@
   --blue: #5ea2ff;
   --accent: #f6a560;
   --stage: #1f2344;
-  --wide: 68rem;
+  --wide: 120rem; /* The menu, sections and footer of every page share these edges */
   --reading: 40rem; /* Keeps lines short enough to read comfortably */
   --gap: clamp(1.25rem, 4vw, 2.5rem);
   --header: 3.75rem;
@@ -156,7 +156,7 @@ main,
 
 .site-header ul,
 .link-list,
-.skills ul,
+.honeycomb,
 .stack {
   padding: 0;
   list-style: none;
@@ -403,43 +403,75 @@ h1 + .lead {
 
 .about {
   display: grid;
-  gap: 2rem clamp(2rem, 6vw, 5rem);
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(3rem, 5vw, 5rem) clamp(2rem, 5vw, 6rem);
 }
 
-.about-text > * + * {
-  margin-top: 1.25rem;
+.about h3 {
+  margin-bottom: 1.25rem;
 }
 
-.facts > div + div {
-  margin-top: 1.25rem;
+.about h3 {
+  font-size: clamp(1.5rem, 1.1rem + 0.65vw, 1.9rem);
 }
 
-.facts dt {
-  color: var(--muted);
+.about .about-skills h3 {
+  text-align: center; /* Centered over the honeycomb */
 }
 
-.skills-title {
-  margin-top: clamp(2.5rem, 6vw, 4rem);
+.about-text {
+  font-size: 1.05rem;
 }
 
-.skills {
-  display: grid;
-  gap: 2.5rem 4rem;
-  align-items: center;
-  margin-top: 2rem;
+.about-bio > * + * {
+  margin-top: 1.5rem;
 }
 
-.skills h4 {
-  margin: 0 0 0.9rem;
-  color: var(--muted);
-  font-size: 1.1rem;
-  font-weight: 400;
+.about-photo {
+  display: block;
+  width: min(100%, 26rem);
+  height: auto;
+  margin-inline: auto;
+  object-fit: cover;
+  object-position: 90% 70%; /* Keeps Peter in view when the photo is trimmed */
+  margin-bottom: 1.75rem;
+  border-radius: 6px;
+}
+
+/* The photo sits beside the bio */
+@media (min-width: 60rem) {
+  .about-text {
+    display: grid;
+    grid-template-columns: 20.5rem minmax(0, 1fr);
+    column-gap: clamp(1.5rem, 2.5vw, 3rem);
+  }
+
+  /* Always exactly as tall as the bio */
+  .about-photo {
+    width: 100%;
+    height: 0;
+    min-height: 100%;
+    margin-bottom: 0;
+  }
+
+  /* Trims the space above the first line and below the last, so the letters meet the photo's edges */
+  .about-bio > :first-child {
+    text-box: trim-start cap alphabetic;
+  }
+
+  .about-bio > :last-child {
+    text-box: trim-end cap alphabetic;
+  }
+}
+
+.about .lead {
+  max-width: none;
+  font-size: 1.15rem;
 }
 
 /* 19 hexagons that make one big hexagon, in rows of 3, 4, 5, 4 and 3 */
 .honeycomb {
-  --hex: min(8rem, 17vw); /* Width of one tile. Its height is 1.1547 times that */
+  --hex: min(7.5rem, 17vw); /* Width of one tile. Its height is 1.1547 times that */
   --hex-gap: 0.4rem;
   display: grid;
   grid-template-columns: repeat(10, calc((var(--hex) - var(--hex-gap)) / 2)); /* A tile spans two, so rows can shift by half a tile */
@@ -500,8 +532,8 @@ h1 + .lead {
 }
 
 .honeycomb img {
-  width: calc(var(--hex) * 0.36);
-  height: calc(var(--hex) * 0.36);
+  width: calc(var(--hex) * 0.4);
+  height: calc(var(--hex) * 0.4);
 }
 
 .honeycomb .is-dark {
@@ -537,28 +569,47 @@ h1 + .lead {
   }
 }
 
-/* Room for the courses beside the honeycomb */
-@media (min-width: 66rem) {
-  .skills {
-    grid-template-columns: auto minmax(0, 1fr);
+/* The text and the honeycomb side by side, starting and ending level */
+@media (min-width: 85.3rem) {
+  .about {
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: clamp(2rem, 2.8vw, 3.5rem);
   }
-}
 
-.courses {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.6rem;
-}
+  .about-text {
+    font-size: clamp(0.95rem, 0.52rem + 0.505vw, 1.125rem); /* Has to fit beside the honeycomb */
+    grid-template-columns: clamp(14.5rem, 62.5vw - 39.1rem, 31.4rem) minmax(0, 1fr); /* A wider photo makes the bio too tall */
+  }
 
-.courses li {
-  padding: 0.35rem 0.85rem;
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  background: var(--panel);
-}
+  /* Spreads the paragraphs out, so the bio starts and ends level with the honeycomb */
+  .about-bio {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 0.75rem;
+    line-height: 1.5;
+  }
 
-.courses + p {
-  margin-top: 0.9rem;
+  .about .about-bio > * {
+    margin-block: 0;
+  }
+
+  .about .about-skills h3 {
+    text-box: trim-start cap alphabetic;
+  }
+
+  .about .lead {
+    font-size: 1.1em;
+    line-height: 1.4;
+  }
+
+  .honeycomb {
+    --hex: min(8rem, 4vw + 3.2rem); /* Leaves room for the text */
+  }
+
+  .honeycomb li {
+    font-size: max(0.9rem, var(--hex) * 0.125); /* Grows with the tiles */
+  }
 }
 
 /* A large drawing that runs off one side of the screen, and off the other side in the next row */
@@ -582,6 +633,14 @@ h1 + .lead {
 
 .project-row:nth-of-type(even) .project-row-art {
   order: 1;
+}
+
+/* On large screens the drawing gets half, so a row still fits on the screen */
+@media (min-width: 90rem) {
+  .project-row,
+  .project-row:nth-of-type(even) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 .project-row-art {
@@ -925,10 +984,6 @@ h1 + .lead {
 
 /* Project pages: headings on the left, with content that fills the row from edge to edge */
 
-.project-page {
-  --wide: 120rem; /* The menu, banner, content and footer all share these edges */
-}
-
 /* The banner needs the full width, so the parts below it set their own edges */
 .project-page main {
   max-width: none;
@@ -1243,7 +1298,6 @@ figcaption {
 
 /* Too narrow for two columns */
 @media (max-width: 54rem) {
-  .about,
   .project-row,
   .project-row:nth-of-type(even) {
     grid-template-columns: minmax(0, 1fr);
