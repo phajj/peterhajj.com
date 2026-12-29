@@ -427,6 +427,29 @@ h1 + .lead {
   margin-top: 1.5rem;
 }
 
+/* The photo, with the contact icons below it */
+.about-picture {
+  margin-bottom: 1.5rem;
+}
+
+.about-picture .icon-buttons {
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 0.4rem;
+}
+
+.about-picture .icon-button {
+  display: grid;
+  padding: 0.6rem;
+  border: 0;
+  background: none;
+  color: var(--link);
+}
+
+.about-picture .icon-button:hover {
+  color: var(--accent);
+}
+
 .about-photo {
   display: block;
   width: min(100%, 26rem);
@@ -434,7 +457,6 @@ h1 + .lead {
   margin-inline: auto;
   object-fit: cover;
   object-position: 90% 70%; /* Keeps Peter in view when the photo is trimmed */
-  margin-bottom: 1.75rem;
   border-radius: 6px;
 }
 
@@ -446,12 +468,23 @@ h1 + .lead {
     column-gap: clamp(1.5rem, 2.5vw, 3rem);
   }
 
-  /* Always exactly as tall as the bio */
-  .about-photo {
-    width: 100%;
+  /* Always exactly as tall as the bio. The photo gets what the icons leave */
+  .about-picture {
+    display: flex;
+    flex-direction: column;
     height: 0;
     min-height: 100%;
     margin-bottom: 0;
+  }
+
+  .about-photo {
+    flex: 1;
+    width: 100%;
+    min-height: 0;
+  }
+
+  .about-picture .icon-buttons {
+    margin-bottom: -0.6rem; /* The icons, not their click areas, end level with the bio */
   }
 
   /* Trims the space above the first line and below the last, so the letters meet the photo's edges */
@@ -578,7 +611,7 @@ h1 + .lead {
 
   .about-text {
     font-size: clamp(0.95rem, 0.52rem + 0.505vw, 1.125rem); /* Has to fit beside the honeycomb */
-    grid-template-columns: clamp(14.5rem, 62.5vw - 39.1rem, 31.4rem) minmax(0, 1fr); /* A wider photo makes the bio too tall */
+    grid-template-columns: clamp(14.5rem, 62.5vw - 39.1rem, 29.4rem) minmax(0, 1fr); /* A wider photo makes the bio too tall */
   }
 
   /* Spreads the paragraphs out, so the bio starts and ends level with the honeycomb */
