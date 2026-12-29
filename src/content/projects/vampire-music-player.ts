@@ -38,6 +38,12 @@ const project: Project = {
   ],
   stack: ["Java 17", "Vosk", "Swing", "Sockets", "Maven"],
   repo: "https://github.com/phajj/VAMPIRE-Music-Player",
+  viewer: {
+    name: "voice-path",
+    title: "Follow a voice command",
+    intro: "Pick something to say and step through what happens to it. This is a demo with made-up songs, and it doesn't use your microphone.",
+    text: "<p>In short: the client listens, spots the wake word and collects the command as text. The server works out what the command means and finds the song. Then the client plays it.</p>",
+  },
 };
 
 export default project;

@@ -13,6 +13,17 @@ export interface Decision {
   text: string;
 }
 
+/** The interactive viewers in src/viewers. */
+export type ViewerName = "live-sky" | "photo-sphere" | "spinning-drive" | "voice-path";
+
+/** An interactive piece at the top of a project page. */
+export interface ProjectViewer {
+  name: ViewerName;
+  title: string;
+  intro: string;
+  text: string; // HTML that tells the same story to people who can't use the viewer
+}
+
 /**
  * Everything the site shows about one project.
  * To add a project, add one file to src/content/projects that exports a Project as its default.
@@ -34,4 +45,5 @@ export interface Project {
   repo: string;
   links?: { label: string; url: string }[];
   images?: ProjectImage[];
+  viewer?: ProjectViewer; // Without one, the page shows the drawing
 }

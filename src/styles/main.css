@@ -15,6 +15,7 @@
   --line: #ccd3e2;
   --link: #34488a;
   --accent: #b4500f;
+  --stage: #dfe5f0;
   --wide: 68rem;
   --reading: 40rem; /* Keeps lines short enough to read comfortably */
   --gap: clamp(1.25rem, 4vw, 2.5rem);
@@ -29,6 +30,7 @@
     --line: #3a3f66;
     --link: #a3c9ee;
     --accent: #f6a560;
+    --stage: #23274a;
   }
 }
 
@@ -385,6 +387,254 @@ figcaption {
   font-size: 1.25rem;
 }
 
+/* Project viewers */
+
+.viewer > p,
+.viewer-text {
+  max-width: var(--reading);
+  margin-top: 0.75rem;
+}
+
+.viewer-stage {
+  margin-top: 1.5rem;
+}
+
+.is-live .viewer-stage:not(.path-stage) {
+  aspect-ratio: 2 / 1;
+  overflow: hidden;
+  border-radius: 6px;
+  background: var(--stage);
+}
+
+.viewer-stage canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+[data-viewer="photo-sphere"] .viewer-stage canvas {
+  cursor: grab;
+  touch-action: pan-y; /* Swiping up and down still scrolls the page */
+}
+
+[data-viewer="photo-sphere"] .viewer-stage canvas:active {
+  cursor: grabbing;
+}
+
+.viewer-stage canvas:focus-visible {
+  outline-offset: -5px; /* The stage would cut it off */
+}
+
+.viewer-panel:not([hidden]) {
+  display: grid;
+  gap: 1rem;
+  justify-items: start;
+  max-width: var(--reading);
+  margin-top: 1.25rem;
+}
+
+.control {
+  display: grid;
+  width: 100%;
+}
+
+input[type="range"] {
+  width: 100%;
+  height: 2rem;
+  margin: 0;
+  accent-color: var(--accent);
+}
+
+input[type="radio"] {
+  width: 1.15rem;
+  height: 1.15rem;
+  margin: 0 0.35rem 0 0;
+  accent-color: var(--accent);
+}
+
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.choices legend {
+  padding: 0;
+}
+
+.choices label {
+  display: flex;
+  align-items: center;
+  min-height: 2rem;
+}
+
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+button {
+  padding: 0.5rem 0.9rem;
+  border: 1px solid var(--muted);
+  border-radius: 6px;
+  background: var(--panel);
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+
+button:hover:not(:disabled) {
+  border-color: var(--accent);
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.viewer-readout {
+  width: 100%;
+}
+
+.rate {
+  display: grid;
+  grid-template-columns: 5.5rem 1fr 7.5rem;
+  gap: 0.75rem;
+  align-items: center;
+  margin-top: 0.5rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.rate-bar {
+  position: relative;
+  height: 1.1rem;
+  border-radius: 3px;
+  background: var(--line);
+}
+
+.rate-fill,
+.rate-range {
+  position: absolute;
+  inset-block: 0;
+}
+
+.rate-fill {
+  left: 0;
+  border-radius: 3px;
+  background: var(--accent);
+}
+
+.rate-range {
+  inset-block: calc(50% - 1.5px);
+  background: var(--text);
+}
+
+.flat-map {
+  width: 100%;
+}
+
+.flat-map canvas {
+  display: block;
+  width: 100%;
+  aspect-ratio: 2 / 1;
+  border-radius: 6px;
+}
+
+.path-stage {
+  display: grid;
+  grid-template-columns: 15rem 1fr;
+  gap: 1rem var(--gap);
+}
+
+.path-steps {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+.path-steps button {
+  width: 100%;
+  border-color: transparent;
+  background: none;
+  text-align: left;
+  counter-increment: step;
+}
+
+.path-steps button::before {
+  content: counter(step) ". ";
+  color: var(--muted);
+}
+
+.path-steps .is-done {
+  color: var(--muted);
+}
+
+.path-steps [aria-current] {
+  border-color: var(--accent);
+  background: var(--panel);
+  font-weight: 650;
+}
+
+.path-detail {
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border-radius: 6px;
+  background: var(--panel);
+}
+
+.path-place {
+  color: var(--muted);
+}
+
+.path-data {
+  margin-block: 0.75rem 1.25rem;
+  font: 500 clamp(1.1rem, 0.9rem + 1vw, 1.6rem) / 1.35 ui-monospace, monospace;
+  overflow-wrap: anywhere;
+}
+
+details {
+  margin-top: 0.75rem;
+}
+
+summary {
+  padding-block: 0.3rem;
+  cursor: pointer;
+}
+
+table {
+  width: 100%;
+  margin-top: 0.75rem;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+caption {
+  padding-bottom: 0.5rem;
+  color: var(--muted);
+  text-align: left;
+}
+
+th,
+td {
+  padding: 0.4rem 0.5rem 0.4rem 0;
+  border-top: 1px solid var(--line);
+  text-align: left;
+}
+
+thead th {
+  border-top: 0;
+}
+
+tbody th {
+  font-weight: 400;
+}
+
 @media (max-width: 40rem) {
   .cards,
   .roles {
@@ -397,5 +647,17 @@ figcaption {
 
   .site-header ul {
     gap: 0 1.1rem;
+  }
+  .is-live .viewer-stage:not(.path-stage) {
+    aspect-ratio: 4 / 3;
+  }
+
+  .path-stage {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .rate {
+    grid-template-columns: 5.25rem 1fr 7rem;
+    gap: 0.5rem;
   }
 }

@@ -38,6 +38,12 @@ const project: Project = {
   ],
   stack: ["Three.js", "JavaScript", "GLSL shaders"],
   repo: "https://github.com/phajj/Hajj-Higgins-Salamanca-CSC3210-FinalProject",
+  viewer: {
+    name: "live-sky",
+    title: "The sky over Merrimack right now",
+    intro: "This uses the simulation's sun and moon math, set to the real time. Move the sliders to see any other moment this year.",
+    text: "<p>The dotted line is the sun's path for the day. It climbs high in June and stays low in December, which is why summer days are longer. The moon runs behind the sun by an amount that depends on its phase. Compared with the simulation, this version also corrects for clock time and for the moon's height in each season. It is still an estimate, so the real moon can be several degrees away.</p>",
+  },
   images: [
     {
       file: "season-campsite.webp",
