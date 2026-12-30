@@ -24,7 +24,7 @@ export interface Role {
 export const experience: Role[] = [
   {
     title: "iTEC Peer Mentor and Tutor",
-    place: "Merrimack College",
+    place: "Merrimack College School of Engineering and Computational Sciences",
     start: "2026-08",
     text: `<p>I tutor students in subjects ranging in Computer Science, Data Science, Cybersecurity, IT and Math, in one-on-one and group settings. I also help out in the classroom as a teaching assistant during lectures and labs.</p>
 <p>Some of the work goes past the coursework itself, such as helping STEM students plan out their future, improve study habits, and plan course schedules. </p>`,
@@ -59,7 +59,7 @@ export const experience: Role[] = [
   {
     title: "Lab Manager",
     isPlaceholder: true, // Delete this line once the text is final
-    place: "Emergent Technologies and Spatial Computing labs, Merrimack College",
+    place: "Spatial Computing and Emergent Technologies labs, Merrimack College",
     start: "2025-11",
     text: `<p>I keep the labs' computers and VR/AR headsets updated and working, and track the hardware and software licenses. When people come in to use the equipment, I show them how.</p>
 <p>I also built the <a href="/projects/spatial-computing-lab/">Spatial Computing Lab's website</a>.</p>`,
@@ -77,7 +77,7 @@ export const experience: Role[] = [
   {
     title: "First-Year Seminar Peer Mentor",
     isPlaceholder: true, // Delete this line once the text is final
-    place: "Merrimack College",
+    place: "Campus Missions and Ministry, Merrimack College",
     start: "2025-08",
     text: `<p>I help a class of more than 30 first-year students settle into college. I lead discussions and activities with the whole class, and check in with students one-on-one through the semester.</p>`,
   },
@@ -124,9 +124,9 @@ export const experience: Role[] = [
     },
   },
   {
-    title: "A/V Technician, volunteer",
+    title: "A/V Technician Volunteer",
     isPlaceholder: true, // Delete this line once the text is final
-    place: "Grace Baptist Church, Shrewsbury, MA",
+    place: "Grace Baptist Church",
     start: "2022-03",
     text: `<p>I direct the visuals for services and church-wide events, and install and look after the computers, cables and A/V equipment behind them. I also train and schedule the other volunteers in the video booth.</p>`,
   },
