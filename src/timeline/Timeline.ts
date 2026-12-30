@@ -70,7 +70,9 @@ export class Timeline {
 
   /** Finds where each role's dot is. */
   private measure(): void {
-    const dotOffset = parseFloat(getComputedStyle(document.documentElement).fontSize) * 0.8; // 0.8rem, as in the CSS
+    const dates = this.container.querySelector(".role-dates");
+    if (!dates) return;
+    const dotOffset = parseFloat(getComputedStyle(dates).fontSize) * 0.8; // The middle of the dates, as in the CSS
     this.dotPositions = this.entries.map((entry) => entry.offsetTop + dotOffset);
     this.container.style.setProperty("--line-top", `${this.dotPositions[0]}px`);
     this.container.style.setProperty("--line-length", `${this.lineLength()}px`);

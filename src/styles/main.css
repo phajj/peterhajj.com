@@ -726,7 +726,9 @@ h1 + .lead {
 /* Timeline: the line runs down the middle, and the roles take turns on each side of it */
 .timeline-area {
   --line-x: 50%;
-  --dot: 0.9rem;
+  --dot: clamp(0.95rem, 0.8rem + 0.2vw, 1.05rem);
+  --date-size: clamp(1rem, 0.85rem + 0.2vw, 1.075rem);
+  --dot-middle: calc(var(--date-size) * 0.8); /* Half of the dates' line height */
   position: relative;
   isolation: isolate; /* Keeps the layers below inside the timeline */
 }
@@ -745,8 +747,8 @@ h1 + .lead {
   --away-from-line: end;
   position: relative;
   display: grid;
-  grid-template: auto 1fr / minmax(0, 1fr) 7.5rem minmax(0, 1fr);
-  padding-bottom: 5rem;
+  grid-template: auto 1fr / minmax(0, 1fr) clamp(7.5rem, 7vw, 8.25rem) minmax(0, 1fr);
+  padding-bottom: 5.5rem;
 }
 
 .timeline > li:nth-child(even) {
@@ -770,7 +772,7 @@ h1 + .lead {
 .role,
 .role-dates {
   justify-self: var(--toward-line);
-  width: min(100%, 25rem);
+  width: min(100%, clamp(25rem, 50vw - 20rem, 29rem)); /* Stays clear of the button on the right */
 }
 
 .role {
@@ -780,24 +782,25 @@ h1 + .lead {
 .role-dates {
   grid-area: 1 / var(--role-column);
   color: var(--muted);
-  font-size: 1rem;
+  font-size: var(--date-size);
   font-variant-numeric: tabular-nums;
 }
 
 .role h3 {
   margin-top: 0.15rem;
-  font-size: 1.5rem;
+  font-size: clamp(1.5rem, 1.1rem + 0.5vw, 1.7rem);
   line-height: 1.25;
 }
 
 .role .meta {
   margin-top: 0.2rem;
-  font-size: 1rem;
+  font-size: var(--date-size);
   line-height: 1.45;
 }
 
 .role p:not(.meta) {
   margin-top: 0.75rem;
+  font-size: clamp(1.0625rem, 0.85rem + 0.25vw, 1.15rem);
 }
 
 .role .meta + p:not(.meta) {
@@ -807,13 +810,13 @@ h1 + .lead {
 .role-photo {
   grid-area: 1 / var(--photo-column) / span 2;
   justify-self: var(--away-from-line);
-  width: min(100%, 25rem);
+  width: min(100%, clamp(25rem, 16rem + 12vw, 30rem));
   margin-top: 0.3rem; /* Lines up with the top of the dates */
 }
 
 .role-photo img {
-  /* At most 23rem tall, so a tall photo doesn't stretch its row, and never larger than the file */
-  width: min(100%, var(--photo-width, 100%), 23rem * var(--photo-shape, 100));
+  /* At most 26rem tall, so a tall photo doesn't stretch its row, and never larger than the file */
+  width: min(100%, var(--photo-width, 100%), 26rem * var(--photo-shape, 100));
   border-radius: 6px;
 }
 
@@ -844,17 +847,17 @@ h1 + .lead {
 
 /* The line down to the next role */
 .timeline > li:not(:last-child)::before {
-  top: 0.8rem;
-  bottom: -0.8rem;
+  top: var(--dot-middle);
+  bottom: calc(var(--dot-middle) * -1);
   z-index: -1; /* Under the sun's trail */
-  width: 2px;
-  margin-left: -1px;
+  width: 3px;
+  margin-left: -1.5px;
   background: var(--line);
   transform-origin: top;
 }
 
 .timeline > li::after {
-  top: 0.35rem;
+  top: calc(var(--dot-middle) - var(--dot) / 2);
   width: var(--dot);
   height: var(--dot);
   margin-left: calc(var(--dot) / -2);
@@ -877,9 +880,9 @@ h1 + .lead {
   position: absolute;
   top: var(--line-top);
   left: var(--line-x);
-  width: 4px;
+  width: 5px;
   height: var(--line-length);
-  margin-left: -2px;
+  margin-left: -2.5px;
   border-radius: 2px;
   background: var(--accent);
   clip-path: inset(0 0 calc(100% - var(--travelled, 0) * 100%) 0);
@@ -895,9 +898,10 @@ h1 + .lead {
 }
 
 .timeline-sun {
-  width: 1.9rem;
-  height: 1.9rem;
-  margin: -0.95rem 0 0 -0.95rem;
+  --sun: clamp(1.9rem, 1.6rem + 0.4vw, 2.1rem);
+  width: var(--sun);
+  height: var(--sun);
+  margin: calc(var(--sun) / -2) 0 0 calc(var(--sun) / -2);
   border-radius: 50%;
   background: var(--accent);
   box-shadow:
@@ -907,8 +911,9 @@ h1 + .lead {
 
 /* The year rides just below the sun */
 .timeline-year {
-  width: 5.5rem;
-  margin: 1.6rem 0 0 -2.75rem;
+  --digits: clamp(2rem, 1.7rem + 0.4vw, 2.2rem);
+  width: calc(var(--digits) * 2.75);
+  margin: 1.8rem 0 0 calc(var(--digits) * -1.375);
   padding-block: 0.4rem;
   background: var(--page); /* Hides the line behind the digits */
 }
@@ -916,9 +921,9 @@ h1 + .lead {
 .timeline-year > div {
   display: flex;
   justify-content: center;
-  height: 2rem;
+  height: var(--digits);
   overflow: hidden;
-  font-size: 2rem;
+  font-size: var(--digits);
   font-weight: 700;
   line-height: 1;
   font-variant-numeric: tabular-nums;
@@ -983,7 +988,7 @@ h1 + .lead {
     --unfold: 1;
     --toward-line: start;
     --away-from-line: start;
-    grid-template: none / minmax(0, 34rem);
+    grid-template: none / minmax(0, 38rem);
     padding-bottom: 3.5rem;
     padding-left: 2.75rem;
   }
@@ -1003,6 +1008,7 @@ h1 + .lead {
 
   .role-photo {
     grid-area: 3 / 1;
+    width: 100%;
     margin-top: 1.5rem;
   }
 
