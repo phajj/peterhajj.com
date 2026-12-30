@@ -44,8 +44,8 @@ export const experience: Role[] = [
 <p>On the IT side, I worked on device management policies in Microsoft Intune and remotely supported the clients through the IT Service Desk.</p>`,
   },
   {
-    title: "Club President",
-    place: "Merrimack Computer Club",
+    title: "Computer Club President",
+    place: "Merrimack College",
     start: "2026-05",
     text: `<p>I run the Computer Club on campus, from planning & hosting events, to coordinating the budget & recruiting executive board members. I also host hands-on technical workshops, including on Git/GitHub and Spatial Computing.</p>
 <p>We team up with other engineering clubs on Micromouse, where students build robots that solve mazes.</p>`,
@@ -94,6 +94,19 @@ export const experience: Role[] = [
       width: 1000,
       height: 1057,
       alt: "IT HelpDesk",
+    },
+  },
+  {
+    title: "Freelance PC Builder",
+    place: "Self-employed",
+    start: "2024-05",
+    text: `<p>I've built four custom gaming and developer PCs for customers. For each one, I plan the parts list based on the customer's use case and budget.</p>
+<p>The build pictured here is one of my favorites! Everything is pink and white, right down to the RAM sticks with custom cherry blossom decals.</p>`,
+    photo: {
+      file: "experience/pc-build.webp",
+      width: 986,
+      height: 1130,
+      alt: "A pink and white custom PC.",
     },
   },
   {
