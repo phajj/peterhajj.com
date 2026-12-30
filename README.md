@@ -18,6 +18,16 @@ Then open the address it prints, usually http://localhost:5173.
 - `npm run preview` serves that build locally.
 - `npx wrangler dev` serves it the way Cloudflare does, including the 404 page.
 
+### Test it on a phone
+
+You need Docker, and the phone has to be on the same Wi-Fi.
+
+1. Run `npm install`, then `docker compose up`.
+2. Find your computer's local IP address. On Linux, run `hostname -I`.
+3. Open `http://<that address>:8080` on the phone. On the computer itself, use http://localhost:8080.
+
+Saved changes reload the page. Anyone on the network can open the server, so stop it with Ctrl+C when you are done.
+
 ## How it works
 
 The site is plain HTML, CSS and TypeScript in `src/`. [Vite](https://vite.dev) runs the local server and builds everything into static files. There is no backend, so any static host can serve the site.

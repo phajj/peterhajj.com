@@ -1,0 +1,15 @@
+# Runs the dev server on the local network, for testing on a phone.
+# Run `npm install` first, since the container uses this folder's node_modules.
+services:
+  site:
+    image: node:24-slim # Not alpine: node_modules holds glibc builds from the host
+    init: true # Lets Ctrl+C stop the server right away
+    working_dir: /app
+    # --host accepts other devices, --strictPort fails instead of moving to an unpublished port
+    command: npx --no-install vite --host 0.0.0.0 --port 8080 --strictPort
+    ports:
+      - "8080:8080" # Not 5173, so `npm run dev` can run at the same time
+    volumes:
+      - .:/app # Live files, so saved changes reload the phone
+    tmpfs:
+      - /app/node_modules/.vite # Keeps Vite's cache apart from the host's dev server
