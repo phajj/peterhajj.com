@@ -1,5 +1,5 @@
 import type { Role } from "../src/content/experience";
-import type { Project, ProjectImage } from "../src/content/project";
+import type { Project, ProjectImage, SpherePhoto } from "../src/content/project";
 import type { Skill } from "../src/content/skills";
 import type { settings as siteSettings } from "../src/content/settings";
 import { icons } from "./icons.ts";
@@ -184,6 +184,22 @@ function renderGallery(project: Project): string {
 }
 
 /**
+ * One 360 photo with its own viewer. Its still picture stays in place until the viewer has loaded.
+ * @param photo - The photo to show
+ * @param art - The project's art, for a photo without a still
+ * @returns The photo's HTML, or a marker that the dev server turns into an empty spot
+ */
+function renderSpherePhoto({ file, still, place, text }: SpherePhoto, art: string): string {
+  if (!file) return "{{missingSpherePhoto}}";
+  return `<div class="sphere-photo" data-viewer="photo-sphere" data-photo="${escapeAttribute(file)}" data-place="${escapeAttribute(place)}">
+  <h3>${place}</h3>
+  <div class="viewer-stage"><img class="project-art" src="/images/${still ?? art}" alt="" width="640" height="400" loading="lazy" /></div>
+  <div class="viewer-panel" hidden></div>
+  <div class="viewer-text">${text}</div>
+</div>`;
+}
+
+/**
  * The top of a project page: its viewer, or its pictures, or just its drawing.
  * The drawing stays in place until the viewer has loaded, and for good if it can't.
  * @param project - The project to show
@@ -192,7 +208,16 @@ function renderGallery(project: Project): string {
 function renderViewer(project: Project): string {
   const art = `<img class="project-art" src="/images/${project.art}" alt="" width="640" height="400" />`;
   if (!project.viewer) return renderGallery(project) || (project.problemImage ? "" : art);
-  const { name, title, intro, text } = project.viewer;
+  const { name, title, intro, text, photos } = project.viewer;
+  if (photos) {
+    return `<section class="viewer" aria-labelledby="viewer-title">
+  <h2 id="viewer-title">${title}</h2>
+  <p>${intro}</p>
+  <div class="viewer-text">${text}</div>
+  ${photos.map((photo) => renderSpherePhoto(photo, project.art)).join("\n")}
+</section>
+<script type="module" src="/viewers/start.ts"></script>`;
+  }
   return `<section class="viewer" data-viewer="${name}" aria-labelledby="viewer-title">
   <h2 id="viewer-title">${title}</h2>
   <p>${intro}</p>
@@ -217,6 +242,9 @@ export function renderProjectPage(template: string, project: Project, next: Proj
   const decisions = `<div class="decisions" style="--per-row: ${perRow}">\n${cards}\n</div>`;
   const decisionsImage = project.decisionsImage && renderImage(project.decisionsImage);
 
+  // Two parts are shown as a pair of cards, and more as columns
+  const partsClass = project.parts?.length === 2 ? "parts is-pair" : "parts";
+
   const values: Record<string, string> = {
     slug: project.slug,
     title: project.title,
@@ -229,7 +257,7 @@ export function renderProjectPage(template: string, project: Project, next: Proj
     links: renderLinks([{ label: "Code on GitHub", url: project.repo }, ...(project.links ?? [])]),
     stack: wrapEach("li", project.stack),
     overview: renderOverview(project),
-    parts: renderSection(project.partsTitle ?? "My contributions", project.parts ? `<ul class="parts">\n${wrapEach("li", project.parts)}\n</ul>` : ""),
+    parts: renderSection(project.partsTitle ?? "My contributions", project.parts ? `<ul class="${partsClass}">\n${wrapEach("li", project.parts)}\n</ul>` : ""),
     model: project.model ? renderSection(project.model.title, project.model.content) : "",
     decisions: renderSection("Design Decisions", decisionsImage ? `<div class="decisions-row">\n${decisions}\n${decisionsImage}\n</div>` : decisions),
     result: renderSection("Findings", project.result ? `<ul class="findings">\n${wrapEach("li", project.result)}\n</ul>` : ""),

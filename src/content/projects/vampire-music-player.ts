@@ -7,7 +7,7 @@ const project: Project = {
   summary:
     "A voice-controlled music player in Java. Say your custom wake word, ask for a song, and the server sends it to you.",
   team: "Team of three",
-  context: "Object Oriented Design Final Project",
+  context: "Object-Oriented Design Final Project",
   art: "vampire-music-player.webp",
   bannerArt: "vampire-logo.svg",
   problem: [

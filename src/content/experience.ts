@@ -26,13 +26,13 @@ export const experience: Role[] = [
     title: "iTEC Peer Mentor and Tutor",
     place: "Merrimack College School of Engineering and Computational Sciences",
     start: "2026-08",
-    text: `<p>I tutor students in subjects ranging in Computer Science, Data Science, Cybersecurity, IT and Math, in one-on-one and group settings. I also help out in the classroom as a teaching assistant during lectures and labs.</p>
-<p>Some of the work goes past the coursework itself, such as helping STEM students plan out their future, improve study habits, and plan course schedules. </p>`,
+    text: `<p>I tutor students in subjects including Computer Science, Data Science, Cybersecurity, IT and Math, in one-on-one and group settings. I also help out in the classroom as a teaching assistant during lectures and labs.</p>
+<p>Some of the work goes past the coursework itself, such as helping STEM students plan their future, improve their study habits and choose their courses.</p>`,
     photo: {
       file: "experience/itec-peer-mentor.webp",
       width: 1000,
       height: 885,
-      alt: "iTec event",
+      alt: "iTEC event",
     },
   },
   {
@@ -40,14 +40,14 @@ export const experience: Role[] = [
     place: "oneITz, Concord, MA",
     start: "2026-06",
     end: "2026-08",
-    text: `<p>I worked on developing an internal web app in React and TypeScript that connects to several outside services and worked on deploying it with Docker, Azure Container Apps and GitHub Actions CI/CD pipelines.</p>
+    text: `<p>I helped develop an internal web app in React and TypeScript that connects to several outside services, and deployed it with Docker, Azure Container Apps and GitHub Actions CI/CD pipelines.</p>
 <p>On the IT side, I worked on device management policies in Microsoft Intune and remotely supported the clients through the IT Service Desk.</p>`,
   },
   {
     title: "Computer Club President",
     place: "Merrimack College",
     start: "2026-05",
-    text: `<p>I run the Computer Club on campus, from planning & hosting events, to coordinating the budget & recruiting executive board members. I also host hands-on technical workshops, including on Git/GitHub and Spatial Computing.</p>
+    text: `<p>I run the Computer Club on campus, from planning and hosting events to coordinating the budget and recruiting executive board members. I also host hands-on technical workshops, including on Git/GitHub and Spatial Computing.</p>
 <p>We team up with other engineering clubs on Micromouse, where students build robots that solve mazes.</p>`,
     photo: {
       file: "experience/computer-club.webp",
@@ -93,7 +93,7 @@ export const experience: Role[] = [
       file: "experience/it-help-desk.webp",
       width: 1000,
       height: 1057,
-      alt: "IT HelpDesk",
+      alt: "IT Help Desk",
     },
   },
   {

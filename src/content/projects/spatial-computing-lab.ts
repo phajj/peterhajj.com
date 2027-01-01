@@ -3,47 +3,60 @@ import type { Project } from "../project";
 const project: Project = {
   slug: "spatial-computing-lab",
   order: 2,
-  isPlaceholder: true, // Delete this line once the text is final
   title: "Spatial Computing Lab Website",
   summary:
-    "A site where Merrimack's Spatial Computing Lab shares 360° photos and videos, with an admin portal so staff can publish without touching code.",
+    "A full-stack website for Merrimack's Spatial Computing Lab, with a 360° viewer, a media gallery and an admin portal for staff.",
   team: "Solo project",
-  art: "spatial-computing-lab.svg",
+  art: "spatial-computing-lab.webp",
+  bannerArt: "spatial-computing-lab-banner.webp", // Only the photo, without the lab site around it
   problem: [
-    "The lab had immersive 360° photos and videos from study abroad trips and campus events, and needed one place where anyone could look around inside them.",
-    "Lab staff also needed to add and organize new media themselves.",
+    "The lab has a library of 360° photos and videos from study abroad trips and campus events, and needed one centralized place to advertise them. Now anyone can step inside them from a browser, and staff can add new ones on their own.",
   ],
+  partsTitle: "What it does", // A solo project, so this describes the site instead of Peter's share
   parts: [
-    "Built the whole site: public gallery, 360° viewer, admin portal, database and deployment.",
-    "Made the viewer work with a mouse, a touchscreen and VR headset controls, with zoom and seekable 360° video.",
-    "Built drag-and-drop uploads, albums, and a draft and publish workflow for lab staff.",
-    "Wrote command-line scripts for managing admin accounts, with an audit log.",
+    "<h3>For visitors</h3><p>Browse a gallery of 360° photos and videos from study abroad trips and campus events, then step inside one. Drag to look around, zoom in or go fullscreen.</p>",
+    "<h3>For lab staff</h3><p>Drag in a photo or video and sort it into an album, such as one for each trip. Pick the view it opens on, then publish it when it's ready.</p>",
   ],
   decisions: [
     {
-      title: "Drafts stay private, even with the link",
-      text: "Uploads are not served from a public folder. Every request goes through a route that checks the database first, so an unpublished photo returns a 404 unless an admin is signed in. Drafts are also marked <code>no-store</code>, so they don't linger in a cache.",
+      title: "360° viewer with A-Frame",
+      text: "A-Frame builds 3D scenes from HTML-like tags, and one tag wraps a photo around the visitor. On touchscreens it only turns left and right, so I wrote a component that tilts the view up and down too.",
     },
     {
-      title: "Video you can scrub",
-      text: "The media route answers HTTP range requests with just the bytes the browser asked for. That lets visitors jump around in a 360° video instead of only playing it from the start.",
+      title: "Hosted on a campus server",
+      text: "The site runs on Merrimack's Computer Science server as a systemd service, so it starts with the server and restarts after a crash. It has its own account without root access, and its database is a single SQLite file.",
     },
     {
-      title: "No public sign-up",
-      text: "Only a handful of staff need accounts, so accounts can only be created from the server's command line. Sign-in is limited to five attempts a minute, and the admin routes that change media refuse requests from other websites.",
-    },
-    {
-      title: "Simple to host",
-      text: "The data lives in a single SQLite file, and the app runs as a systemd service under its own non-root account on the Merrimack Computer Science server.",
+      title: "Admin accounts from the command line",
+      text: "There is no public sign-up. I built a set of commands that create, list, lock, reset and delete staff accounts. An audit log records every change and keeps an account's history after it is deleted.",
     },
   ],
   stack: ["Next.js", "TypeScript", "A-Frame (WebXR)", "SQLite", "Prisma", "Better Auth", "Tailwind CSS", "systemd"],
   repo: "https://github.com/phajj/spatial-computing-lab-website",
   viewer: {
     name: "photo-sphere",
-    title: "Look around inside a 360° picture",
-    intro: "Drag the picture, or select it and use the arrow keys. This is a small version of the lab site's viewer, showing a test grid instead of a photo.",
-    text: "<p>A 360° photo is stored as one flat picture, twice as wide as it is tall. The viewer wraps it around the inside of a ball and puts you in the middle. That is why the grid lines bend together above and below you, and why the outline on the flat picture stretches when you look up or down.</p>",
+    title: "Look around inside 360° photos",
+    intro: "Drag a picture to look around, or select it and use the arrow keys.",
+    text: `
+<p>A 360° photo is saved as one flat picture. The viewer wraps it around you, like standing inside a ball.</p>
+`,
+    photos: [
+      {
+        file: "palamidi-fortress.webp",
+        place: "Palamidi Fortress in Nafplio, Greece",
+        text: `
+<p>This was taken on a spring 2026 study abroad trip I got to go on as part of a grant to build the website. The view is from near the top of the fortress's famous thousand-step staircase.</p>
+`,
+      },
+      {
+        file: "epidaurus-theater.webp",
+        still: "epidaurus-theater.webp",
+        place: "Ancient Theater of Epidaurus, Greece",
+        text: `
+<p>This is the view from the stone seats near the middle of the theater, looking down at the stage.</p>
+`,
+      },
+    ],
   },
 };
 

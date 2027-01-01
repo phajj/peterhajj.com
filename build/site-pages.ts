@@ -39,9 +39,11 @@ function checkProject(project: Project, file: string): void {
   }
 
   // Every drawing and picture has to exist
+  const spherePhotos = project.viewer?.photos ?? [];
   const pictures = [...(project.images ?? []), project.problemImage ?? [], project.decisionsImage ?? []].flat();
-  const stills = pictures.flatMap((picture) => picture.still ?? []);
-  const images = [project.art, project.bannerArt ?? [], ...pictures.map((picture) => picture.file), ...stills].flat();
+  const stills = [...pictures, ...spherePhotos].flatMap((picture) => picture.still ?? []);
+  const spheres = spherePhotos.flatMap((photo) => (photo.file ? `360/${photo.file}` : []));
+  const images = [project.art, project.bannerArt ?? [], ...pictures.map((picture) => picture.file), ...stills, ...spheres].flat();
   for (const image of images) {
     if (!existsSync(join(SOURCE, "images", image)))
       throw new Error(`src/content/projects/${file} uses "${image}", which is not in src/images.`);
@@ -132,6 +134,7 @@ function fillPlaceholders(
     skills: skills.map(renderSkill).join("\n"),
     contactLinks: renderContactLinks(settings),
     contactButtons: renderContactButtons(settings),
+    missingSpherePhoto: isPreview ? `<p class="sphere-photo is-missing">Room for another 360 photo</p>` : "",
     name: settings.name,
     year: String(new Date().getFullYear()), // Moves on with the first build of a new year
     siteUrl: settings.siteUrl,

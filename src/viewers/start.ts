@@ -21,8 +21,10 @@ async function startViewer(section: HTMLElement): Promise<void> {
   const drawing = [...stage.childNodes];
   try {
     const viewer = await VIEWERS[section.dataset.viewer as ViewerName]();
+    const { photo: file, place = "" } = section.dataset;
+    const image = file ? await viewer.loadPhoto?.(file) : undefined;
     stage.replaceChildren();
-    viewer.mount({ stage, panel });
+    viewer.mount({ stage, panel, photo: image && { image, place } });
     panel.hidden = false;
     section.classList.add("is-live");
   } catch (error) {
