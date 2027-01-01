@@ -17,12 +17,21 @@ export interface Decision {
 /** The interactive viewers in src/viewers. */
 export type ViewerName = "photo-sphere" | "voice-path";
 
+/** A 360 photo that visitors can look around in. */
+export interface SpherePhoto {
+  file?: string; // In src/images/360, 4096 by 2048 pixels. Without one, only the local dev server shows the photo's spot
+  still?: string; // Picture in src/images shown until the viewer loads. The project's art by default
+  place: string;
+  text: string; // HTML that describes the photo
+}
+
 /** An interactive piece at the top of a project page. */
 export interface ProjectViewer {
   name: ViewerName;
   title: string;
   intro: string;
   text: string; // HTML that tells the same story to people who can't use the viewer
+  photos?: SpherePhoto[]; // For the photo-sphere viewer, which starts once for each photo
 }
 
 /**

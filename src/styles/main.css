@@ -827,7 +827,8 @@ h1 + .lead {
 }
 
 /* Marks where a photo goes. Only the local dev server shows it */
-.role-photo.is-missing {
+.role-photo.is-missing,
+.sphere-photo.is-missing {
   display: grid;
   place-items: center;
   aspect-ratio: 3 / 2;
@@ -1151,6 +1152,21 @@ h1 + .lead {
   border-top: 3px solid var(--accent);
 }
 
+.parts h3 {
+  margin-bottom: 0.5rem;
+}
+
+/* Two cards that line up with the decisions below them */
+.parts.is-pair {
+  gap: clamp(1rem, 2vw, 1.5rem);
+}
+
+.parts.is-pair li {
+  padding: clamp(1.25rem, 2.5vw, 2rem);
+  border-radius: 6px;
+  background: var(--panel);
+}
+
 .decisions {
   display: grid;
   gap: clamp(1rem, 2vw, 1.5rem);
@@ -1292,7 +1308,7 @@ figcaption {
 }
 
 @media (min-width: 68rem) {
-  .parts {
+  .parts:not(.is-pair) {
     grid-template-columns: repeat(4, 1fr);
   }
 
@@ -1368,6 +1384,20 @@ figcaption {
   margin-top: 1.5rem;
 }
 
+.sphere-photo {
+  margin-top: clamp(2.5rem, 5vw, 3.5rem);
+}
+
+.sphere-photo.is-live .viewer-text {
+  max-width: none;
+}
+
+.viewer > .is-missing {
+  max-width: none;
+  margin-top: clamp(2.5rem, 5vw, 3.5rem);
+  aspect-ratio: 4 / 1;
+}
+
 .viewer-stage {
   margin-top: 1.5rem;
 }
@@ -1421,9 +1451,15 @@ figcaption {
     column-gap: 1.5rem;
   }
 
+  /* The place spans both */
   [data-viewer="photo-sphere"].is-live > :not(.viewer-stage, .viewer-panel) {
     grid-column: 1 / -1;
     width: 100%;
+  }
+
+  /* The description is as wide as the 360 view above it */
+  [data-viewer="photo-sphere"].is-live > .viewer-text {
+    grid-column: 1;
   }
 
   [data-viewer="photo-sphere"].is-live .viewer-stage {

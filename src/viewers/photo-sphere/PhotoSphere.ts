@@ -1,11 +1,11 @@
-import { BackSide, CanvasTexture, MathUtils, Mesh, MeshBasicMaterial, SphereGeometry, SRGBColorSpace, Vector3 } from "three";
+import { BackSide, MathUtils, Mesh, MeshBasicMaterial, SphereGeometry, SRGBColorSpace, Texture, Vector3 } from "three";
 import { Stage3D } from "../Stage3D.ts";
-import { find, type ViewerParts } from "../viewer.ts";
-import { drawTestPhoto } from "./test-photo.ts";
+import { find, type LoadedPhoto, type ViewerParts } from "../viewer.ts";
 
 const VIEW_MIN = 30; // Degrees of view when fully zoomed in
 const VIEW_MAX = 90;
 const VIEW_START = 70;
+const PITCH_START = -10; // Degrees. Looks slightly down, at the town instead of the sky
 const TURN_STEP = 10; // Degrees for each key press or button click
 const ZOOM_STEP = 10;
 const PITCH_LIMIT = 85; // Stops just short of straight up, where left and right would flip
@@ -38,29 +38,34 @@ const KEYS: Record<string, Move> = {
  */
 export class PhotoSphere {
   private readonly stage3D: Stage3D;
-  private readonly photo = drawTestPhoto();
+  private readonly smallPhoto = document.createElement("canvas"); // Redrawn on every move, so it has to be small
   private readonly map: HTMLCanvasElement;
   private readonly readout: HTMLElement;
   private yaw = 0; // Degrees to the right of the middle of the photo
-  private pitch = 0; // Degrees above the horizon
+  private pitch = PITCH_START; // Degrees above the horizon
 
-  /** @param parts - Where to put the picture and the controls */
-  constructor({ stage, panel }: ViewerParts) {
+  /**
+   * @param parts - Where to put the picture and the controls
+   * @param photo - A flat 360 photo, twice as wide as it is tall, and where it was taken
+   */
+  constructor({ stage, panel }: ViewerParts, { image, place }: LoadedPhoto) {
     this.stage3D = new Stage3D(stage, VIEW_START);
     panel.innerHTML = CONTROLS;
     this.map = find(panel, "canvas");
     this.readout = find(panel, ".viewer-readout");
-    this.addPhoto();
+    this.addPhoto(image);
+    this.shrinkPhoto(image);
     this.listenToButtons(panel);
-    this.listenToKeys();
+    this.listenToKeys(place);
     this.listenToDragging();
     new ResizeObserver(() => this.update()).observe(stage);
     this.update();
   }
 
   /** Wraps the photo around the inside of a ball, with the camera at its center. */
-  private addPhoto(): void {
-    const texture = new CanvasTexture(this.photo);
+  private addPhoto(photo: HTMLImageElement): void {
+    const texture = new Texture(photo);
+    texture.needsUpdate = true; // Sends the photo to the graphics card
     texture.colorSpace = SRGBColorSpace;
     texture.anisotropy = 4; // Keeps lines sharp at an angle
     const ball = new Mesh(new SphereGeometry(10, 64, 32), new MeshBasicMaterial({ map: texture, side: BackSide }));
@@ -69,17 +74,24 @@ export class PhotoSphere {
     this.stage3D.scene.add(ball);
   }
 
+  /** Makes the small copy that the flat map is drawn from. */
+  private shrinkPhoto(photo: HTMLImageElement): void {
+    this.smallPhoto.width = MAP_WIDTH;
+    this.smallPhoto.height = MAP_WIDTH / 2;
+    this.smallPhoto.getContext("2d")!.drawImage(photo, 0, 0, MAP_WIDTH, MAP_WIDTH / 2);
+  }
+
   private listenToButtons(panel: HTMLElement): void {
     panel.querySelectorAll<HTMLButtonElement>("[data-move]").forEach((button) => {
       button.addEventListener("click", () => this.move(button.dataset.move as Move));
     });
   }
 
-  private listenToKeys(): void {
+  private listenToKeys(place: string): void {
     const { canvas } = this.stage3D;
     canvas.tabIndex = 0;
     canvas.setAttribute("role", "application"); // Tells screen readers to pass the arrow keys on
-    canvas.setAttribute("aria-label", "360 viewer. Use the arrow keys to look around, and plus or minus to zoom.");
+    canvas.setAttribute("aria-label", `360 photo of ${place}. Use the arrow keys to look around, and plus or minus to zoom.`);
     canvas.addEventListener("keydown", (event) => {
       const move = KEYS[event.key];
       if (!move || event.ctrlKey || event.metaKey || event.altKey) return; // Leave browser shortcuts alone
@@ -144,7 +156,7 @@ export class PhotoSphere {
     map.width = MAP_WIDTH;
     map.height = MAP_WIDTH / 2;
     const context = map.getContext("2d")!;
-    context.drawImage(this.photo, 0, 0, map.width, map.height);
+    context.drawImage(this.smallPhoto, 0, 0);
 
     context.beginPath();
     let previousX: number | null = null;
