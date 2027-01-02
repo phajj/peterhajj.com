@@ -46,7 +46,7 @@ export function renderProjectRow(project: Project): string {
     <p>${project.summary}</p>
     <p class="meta">${project.stack.slice(0, 4).join(", ")}</p>
     <ul class="link-list">
-      <li><a class="button" href="/projects/${project.slug}/" aria-label="Explore ${escapeAttribute(project.title)}">Explore the project</a></li>
+      <li><a class="button" href="/projects/${project.slug}/" aria-label="Explore the project: ${escapeAttribute(project.title)}">Explore the project</a></li>
       <li><a href="${escapeAttribute(project.repo)}" aria-label="${escapeAttribute(project.title)}, code on GitHub">Code on GitHub</a></li>
     </ul>
   </div>
