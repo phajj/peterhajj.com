@@ -26,8 +26,7 @@ export const experience: Role[] = [
     title: "iTEC Peer Mentor and Tutor",
     place: "Merrimack College School of Engineering and Computational Sciences",
     start: "2026-08",
-    text: `<p>I tutor students in subjects including Computer Science, Data Science, Cybersecurity, IT and Math, in one-on-one and group settings. I also help out in the classroom as a teaching assistant during lectures and labs.</p>
-<p>Some of the work goes past the coursework itself, such as helping STEM students plan their future, improve their study habits and choose their courses.</p>`,
+    text: `<p>I tutor students in subjects including Computer Science, Data Science, Cybersecurity, IT and Math, in one-on-one and group settings. I'm also a teaching assistant in lectures and labs.</p>`,
     photo: {
       file: "experience/itec-peer-mentor.webp",
       width: 1000,
@@ -58,11 +57,10 @@ export const experience: Role[] = [
   },
   {
     title: "Lab Manager",
-    isPlaceholder: true, // Delete this line once the text is final
     place: "Spatial Computing and Emergent Technologies labs, Merrimack College",
     start: "2025-11",
-    text: `<p>I keep the labs' computers and VR/AR headsets updated and working, and track the hardware and software licenses. When people come in to use the equipment, I show them how.</p>
-<p>I also built the <a href="/projects/spatial-computing-lab/">Spatial Computing Lab's website</a>.</p>`,
+    text: `<p>I manage the equipment and software for two labs, give demos, and teach people how to use the technology. I primarily work in the Spatial Computing lab, which is used for VR/AR research and development. I'm also helping build out the Emergent Technologies lab with machine learning equipment, a networking and security sandbox, and a machine that connects to a quantum simulator.</p>
+<p>I've deployed VR/AR applications that other students developed for the Apple Vision Pro, and I built the <a href="/projects/spatial-computing-lab/">lab's 360° media website</a>.</p>`,
     photo: {
       file: "experience/spatial-computing-lab.webp",
       width: 752,
@@ -76,19 +74,18 @@ export const experience: Role[] = [
   },
   {
     title: "First-Year Seminar Peer Mentor",
-    isPlaceholder: true, // Delete this line once the text is final
     place: "Campus Missions and Ministry, Merrimack College",
     start: "2025-08",
-    text: `<p>I help a class of more than 30 first-year students settle into college. I lead discussions and activities with the whole class, and check in with students one-on-one through the semester.</p>`,
+    end: "2026-12",
+    text: `<p>For two fall semesters, I helped a class of over 30 first-year students settle into college. I led discussions and activities with the whole class, and checked in with students one-on-one.</p>`,
   },
   {
     title: "IT Help Desk Technician",
-    isPlaceholder: true, // Delete this line once the text is final
     place: "Office of Information Technology, Merrimack College",
     start: "2024-10",
     end: "2025-10",
-    text: `<p>I was the first person that students, faculty and staff reached when something broke, from passwords and software licenses to hardware and A/V equipment.</p>
-<p>I also imaged new computers and set them up in classrooms and offices across campus.</p>`,
+    text: `<p>I worked on the front line of campus IT, helping the Merrimack community with everyday technical issues, from software licenses to hardware and A/V equipment.</p>
+<p>Behind the scenes, I imaged new computers and deployed them to classrooms and offices across campus.</p>`,
     photo: {
       file: "experience/it-help-desk.webp",
       width: 1000,
@@ -100,7 +97,7 @@ export const experience: Role[] = [
     title: "Freelance PC Builder",
     place: "Self-employed",
     start: "2024-05",
-    text: `<p>I've built four custom gaming and developer PCs for customers. For each one, I plan the parts list based on the customer's use case and budget.</p>
+    text: `<p>I've built four custom gaming and developer PCs for customers. For each one, I plan the parts around the customer's use case and budget, then assemble and test it.</p>
 <p>The build pictured here is one of my favorites! Everything is pink and white, right down to the RAM sticks with custom cherry blossom decals.</p>`,
     photo: {
       file: "experience/pc-build.webp",
@@ -111,11 +108,10 @@ export const experience: Role[] = [
   },
   {
     title: "Computer Sales Advisor",
-    isPlaceholder: true, // Delete this line once the text is final
     place: "Best Buy, Salem, NH",
     start: "2023-08",
     end: "2024-11",
-    text: `<p>I helped customers choose computer hardware upgrades that fit what they needed and what they could spend, so they could buy with confidence.</p>`,
+    text: `<p>I assisted customers in finding hardware that fit their needs and budget, and explained the technical details in plain language.</p>`,
     photo: {
       file: "experience/best-buy.webp",
       width: 736,
@@ -125,9 +121,8 @@ export const experience: Role[] = [
   },
   {
     title: "A/V Technician Volunteer",
-    isPlaceholder: true, // Delete this line once the text is final
     place: "Grace Baptist Church",
     start: "2022-03",
-    text: `<p>I direct the visuals for services and church-wide events, and install and look after the computers, cables and A/V equipment behind them. I also train and schedule the other volunteers in the video booth.</p>`,
+    text: `<p>I direct the visuals for services and church-wide events, and install and maintain the computers, cabling and A/V equipment that run them. I have also trained new volunteers.</p>`,
   },
 ];
