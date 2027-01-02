@@ -7,6 +7,11 @@
     "directory": "./dist/",
     "not_found_handling": "404-page"
   },
+  // Cloudflare creates the DNS record and certificate for this domain
+  "routes": [{ "pattern": "peterhajj.com", "custom_domain": true }],
+  // Keep the workers.dev address and the preview links on
+  "workers_dev": true,
+  "preview_urls": true,
   // Pull request previews need no settings of their own
   "previews": {}
 }
