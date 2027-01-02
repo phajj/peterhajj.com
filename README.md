@@ -41,6 +41,7 @@ The site is plain HTML, CSS and TypeScript in `src/`. [Vite](https://vite.dev) r
 - **Viewers:** the interactive pieces are in `src/viewers/`. Each one loads only on its own page, and the page keeps its drawing and text if a viewer can't run.
 - **Contact links:** all in `src/content/settings.ts`. Email and resume stay hidden until they are filled in.
 - **Hosting:** Cloudflare Workers serves `dist/`, set up in `wrangler.jsonc`.
+- **Deploys:** Cloudflare builds and publishes every merge to `main`. Each pull request gets its own preview link.
 
 ## Add a project
 
